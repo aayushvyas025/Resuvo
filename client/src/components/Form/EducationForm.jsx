@@ -26,7 +26,6 @@ function EducationForm({ data, onChange }) {
     onChange(updatedEducation);
   }
 
-  console.log(data);
 
   return (
     <div className="space-y-6">

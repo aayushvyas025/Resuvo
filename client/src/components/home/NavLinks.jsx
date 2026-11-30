@@ -1,5 +1,3 @@
-import React from "react";
-
 function NavLinks() {
   return (
     <div className="hidden md:flex items-center gap-8 transition duration-500 text-slate-800 text-[1rem] px-2">
