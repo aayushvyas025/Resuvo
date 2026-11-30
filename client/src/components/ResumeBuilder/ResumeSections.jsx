@@ -2,6 +2,7 @@ import EducationForm from "../Form/EducationForm";
 import PersonalInfoForm from "../Form/PersonalInfoForm";
 import ProfessionalSummaryForm from "../Form/ProfessionalSummaryForm";
 import ProjectSectionForm from "../Form/ProjectSectionForm";
+import SkillsSectionForm from "../Form/SkillsSectionForm";
 import UserExperienceForm from "../Form/UserExperienceForm";
 
 function ResumeSections({
@@ -58,6 +59,14 @@ function ResumeSections({
           data={data.project}
           onChange={(data) =>
             handleChangeResumeData((prev) => ({ ...prev, project: data }))
+          }
+        />
+      )}
+      {section.id === "skills" && (
+        <SkillsSectionForm
+          data={data.skills}
+          onChange={(data) =>
+            handleChangeResumeData((prev) => ({ ...prev, skills: data }))
           }
         />
       )}

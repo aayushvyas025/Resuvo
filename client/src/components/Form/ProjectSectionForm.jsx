@@ -20,8 +20,8 @@ function ProjectSectionForm({ data, onChange }) {
     onChange(projectUpdated);
   }
 
-  function deleteProject(index) {
-    const updatedProjects = data.map((_, idx) => idx !== index);
+  function removeProject(index) {
+    const updatedProjects = data.filter((_, idx) => idx !== index);
     onChange(updatedProjects);
   }
 
@@ -51,7 +51,7 @@ function ProjectSectionForm({ data, onChange }) {
               <div className="flex justify-between item-start">
                 <h4>Project {idx + 1}</h4>
                 <button
-                  onClick={() => deleteProject(idx)}
+                  onClick={() => removeProject(idx)}
                   className="text-red-500 hover:text-red-700 transition-colors hover:bg-slate-200 rounded-full p-2"
                 >
                   <Trash2 className="size-5" />
