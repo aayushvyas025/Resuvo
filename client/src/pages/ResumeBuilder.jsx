@@ -9,6 +9,7 @@ import ResumePreview from "../components/ResumeBuilder/ResumePreview";
 import ResumeShareButton from "../components/helpers/ResumeShareButton";
 import { EyeIcon, EyeOff } from "lucide-react";
 import ResumePublicButton from "../components/helpers/ResumePublicButton";
+import ResumeDownloadButton from "../components/helpers/ResumeDownloadButton";
 
 function ResumeBuilder() {
   const [resumeData, setResumeData] = useState({
@@ -37,6 +38,8 @@ function ResumeBuilder() {
     setResumeData(resume);
     document.title = resume.title;
   }
+
+  async function changeResumeVisibility() {}
 
   useEffect(() => {
     handleLoadExistResume();
@@ -82,7 +85,8 @@ function ResumeBuilder() {
                   {resumeData.public && (
                      <ResumeShareButton />
                   )}
-                  <ResumePublicButton isPublic={resumeData.public}  />
+                  <ResumePublicButton isPublic={resumeData.public}  /> 
+                  <ResumeDownloadButton />
                 </div>
               </div>
               <ResumePreview
