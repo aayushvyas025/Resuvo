@@ -6,6 +6,7 @@ import ProgressBar from "../components/ResumeBuilder/ProgressBar";
 import SectionNavigation from "../components/ResumeBuilder/SectionNavigation";
 import ResumeSections from "../components/ResumeBuilder/ResumeSections";
 import ResumePreview from "../components/ResumeBuilder/ResumePreview";
+import ResumeShareButton from "../components/helpers/ResumeShareButton";
 
 function ResumeBuilder() {
   const [resumeData, setResumeData] = useState({
@@ -39,7 +40,6 @@ function ResumeBuilder() {
     handleLoadExistResume();
   }, []);
 
-
   return (
     <Suspense>
       <main>
@@ -57,8 +57,12 @@ function ResumeBuilder() {
                   handleSectionNavigate={setActiveSectionIdx}
                   sections={resumeSections}
                   resumeData={resumeData}
-                   handleChangeTemplate={(template) => setResumeData(prev => ({...prev, template}))}
-                   handleChangeResumeColor={(color) => setResumeData(prev =>({...prev, accent_color:color}) )}
+                  handleChangeTemplate={(template) =>
+                    setResumeData((prev) => ({ ...prev, template }))
+                  }
+                  handleChangeResumeColor={(color) =>
+                    setResumeData((prev) => ({ ...prev, accent_color: color }))
+                  }
                 />
                 <ResumeSections
                   section={activeSection}
@@ -71,10 +75,18 @@ function ResumeBuilder() {
             </div>
             {/* right panel: resume preview */}
             <div className="lg:col-span-7 max-lg:mt-6">
-             <div>
-              {/* Resume Actions Btns */}
-             </div>
-            <ResumePreview data={resumeData} template={resumeData.template} accentColor={resumeData.accent_color} />
+              <div className="relative w-full">
+                <div className="absolute bottom-3 left-0 right-0 flex items-center justify-center-end gap-2">
+                  {resumeData.public && (
+                     <ResumeShareButton />
+                  )}
+                </div>
+              </div>
+              <ResumePreview
+                data={resumeData}
+                template={resumeData.template}
+                accentColor={resumeData.accent_color}
+              />
             </div>
           </div>
         </div>
