@@ -7,6 +7,8 @@ import SectionNavigation from "../components/ResumeBuilder/SectionNavigation";
 import ResumeSections from "../components/ResumeBuilder/ResumeSections";
 import ResumePreview from "../components/ResumeBuilder/ResumePreview";
 import ResumeShareButton from "../components/helpers/ResumeShareButton";
+import { EyeIcon, EyeOff } from "lucide-react";
+import ResumePublicButton from "../components/helpers/ResumePublicButton";
 
 function ResumeBuilder() {
   const [resumeData, setResumeData] = useState({
@@ -80,6 +82,7 @@ function ResumeBuilder() {
                   {resumeData.public && (
                      <ResumeShareButton />
                   )}
+                  <ResumePublicButton isPublic={resumeData.public}  />
                 </div>
               </div>
               <ResumePreview
