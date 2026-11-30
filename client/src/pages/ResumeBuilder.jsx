@@ -44,13 +44,17 @@ function ResumeBuilder() {
 
   function handleShare() {
     const frontendUrl = window.location.href.split("/app/")[0];
-    const resumeUrl = frontendUrl + "/view" + id;
+    const resumeUrl = frontendUrl + "/view/" + id;
 
     if (navigator.share) {
       navigator.share({ url: resumeUrl, text: "My Resume" });
     } else {
       alert("Share not supported on this browser.");
     }
+  }
+
+  function downloadResume() {
+    window.print();
   }
 
   useEffect(() => {
@@ -93,10 +97,15 @@ function ResumeBuilder() {
             {/* right panel: resume preview */}
             <div className="lg:col-span-7 max-lg:mt-6">
               <div className="relative w-full">
-                <div className="absolute bottom-3 left-0 right-0 flex items-center justify-center-end gap-2">
-                  {resumeData.public && <ResumeShareButton />}
-                  <ResumePublicButton isPublic={resumeData.public} />
-                  <ResumeDownloadButton />
+                <div className="absolute bottom-3 left-0 right-0 flex items-center justify-end gap-2">
+                  {resumeData.public && (
+                    <ResumeShareButton onClick={handleShare} />
+                  )}
+                  <ResumePublicButton
+                    isPublic={resumeData.public}
+                    onClick={changeResumeVisibility}
+                  />
+                  <ResumeDownloadButton onClick={downloadResume} />
                 </div>
               </div>
               <ResumePreview
