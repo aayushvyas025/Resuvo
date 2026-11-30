@@ -1,4 +1,4 @@
-import { Briefcase, Sparkles, Trash2 } from "lucide-react";
+import { Briefcase, Sparkles, Trash2, Plus } from "lucide-react";
 import FormSectionHeader from "../helpers/FormSectionHeader";
 import ResumeFormTemplate from "../helpers/ResumeFormTemplate";
 
@@ -32,7 +32,7 @@ function UserExperienceForm({ data, onChange }) {
       <FormSectionHeader
         title=" Professional Experience"
         subtitle={"Add your job experience"}
-        icon={Briefcase}
+        icon={Plus}
         btn={"Add Experience"}
         onClick={addExperience}
       />
@@ -41,6 +41,7 @@ function UserExperienceForm({ data, onChange }) {
         <ResumeFormTemplate
           title={"No Work Experience Added Yet"}
           subtitle={'Click "Add Experience" to get started.'}
+          icon={Briefcase}
         />
       ) : (
         <div className="space-y-4">
