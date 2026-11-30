@@ -7,7 +7,6 @@ import SectionNavigation from "../components/ResumeBuilder/SectionNavigation";
 import ResumeSections from "../components/ResumeBuilder/ResumeSections";
 import ResumePreview from "../components/ResumeBuilder/ResumePreview";
 import ResumeShareButton from "../components/helpers/ResumeShareButton";
-import { EyeIcon, EyeOff } from "lucide-react";
 import ResumePublicButton from "../components/helpers/ResumePublicButton";
 import ResumeDownloadButton from "../components/helpers/ResumeDownloadButton";
 
@@ -39,7 +38,20 @@ function ResumeBuilder() {
     document.title = resume.title;
   }
 
-  async function changeResumeVisibility() {}
+  async function changeResumeVisibility() {
+    setResumeData({ ...resumeData, public: !resumeData.public });
+  }
+
+  function handleShare() {
+    const frontendUrl = window.location.href.split("/app/")[0];
+    const resumeUrl = frontendUrl + "/view" + id;
+
+    if (navigator.share) {
+      navigator.share({ url: resumeUrl, text: "My Resume" });
+    } else {
+      alert("Share not supported on this browser.");
+    }
+  }
 
   useEffect(() => {
     handleLoadExistResume();
@@ -82,10 +94,8 @@ function ResumeBuilder() {
             <div className="lg:col-span-7 max-lg:mt-6">
               <div className="relative w-full">
                 <div className="absolute bottom-3 left-0 right-0 flex items-center justify-center-end gap-2">
-                  {resumeData.public && (
-                     <ResumeShareButton />
-                  )}
-                  <ResumePublicButton isPublic={resumeData.public}  /> 
+                  {resumeData.public && <ResumeShareButton />}
+                  <ResumePublicButton isPublic={resumeData.public} />
                   <ResumeDownloadButton />
                 </div>
               </div>
