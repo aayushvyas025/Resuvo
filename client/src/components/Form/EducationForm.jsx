@@ -92,7 +92,7 @@ function EducationForm({ data, onChange }) {
                     value={education.graduation_date || ""}
                     className="px-3 py-2 text-sm"
                     onChange={(e) =>
-                      updateExperience(idx, "graduation_date", e.target.value)
+                      updateEducation(idx, "graduation_date", e.target.value)
                     }
                   />
                     <input

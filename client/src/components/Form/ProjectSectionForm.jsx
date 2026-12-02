@@ -1,7 +1,7 @@
 import { Plus, SquareArrowUpIcon, Trash2 } from "lucide-react";
 import FormSectionHeader from "../helpers/FormSectionHeader";
 import ResumeFormTemplate from "../helpers/ResumeFormTemplate";
-import ResumeTextArea from "../helpers/ResumeTextArea";
+
 
 function ProjectSectionForm({ data, onChange }) {
   function addProject() {

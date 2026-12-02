@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { ArrowLeftIcon, HomeIcon } from "lucide-react";
+import { HomeIcon } from "lucide-react";
 
 function NotFoundPage() {
   return (

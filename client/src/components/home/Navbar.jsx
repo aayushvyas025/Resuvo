@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Menu } from "lucide-react";
 import Logo from "../helpers/Logo";
 import NavLinks from "./NavLinks";
 import ActionBtns from "./ActionBtns";

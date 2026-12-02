@@ -1,5 +1,4 @@
-import { useState } from "react";
-import FormSectionHeader from "../helpers/FormSectionHeader";
+import { useState } from "react"
 import { Plus, WandSparkles, X } from "lucide-react";
 import ResumeFormTemplate from "../helpers/ResumeFormTemplate";
 
