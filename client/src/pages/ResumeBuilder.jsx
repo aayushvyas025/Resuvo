@@ -44,7 +44,7 @@ function ResumeBuilder() {
 
   function handleShare() {
     const frontendUrl = window.location.href.split("/app/")[0];
-    const resumeUrl = frontendUrl + "/view/" + id;
+    const resumeUrl = frontendUrl + "/preview/" + id;
 
     if (navigator.share) {
       navigator.share({ url: resumeUrl, text: "My Resume" });

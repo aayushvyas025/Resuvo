@@ -1,6 +1,19 @@
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { dummyResumeData } from "../constant/content";
 
 function Preview() {
+  const [resume, setResume] = useState(null);
+  const { id } = useParams();
+
+  async function renderResume() {
+    setResume(dummyResumeData.find((resume) => resume._id === id || null));
+  }
+
+  useEffect(() => {
+    renderResume();
+  }, []);
+
   return <Suspense>Preview</Suspense>;
 }
 
