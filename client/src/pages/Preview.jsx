@@ -4,6 +4,7 @@ import { dummyResumeData } from "../constant/content";
 import ResumeLoader from "../components/helpers/ResumeLoader";
 import ResumePreview from "../components/ResumeBuilder/ResumePreview";
 import { ArrowLeftIcon } from "lucide-react";
+import PreviewSkeleton from "../components/skeletons/PreviewSkeleton";
 
 function Preview() {
   const [resume, setResume] = useState(null);
@@ -19,8 +20,9 @@ function Preview() {
     renderResume();
   }, []);
 
+ 
   return (
-    <Suspense>
+    <Suspense fallback={<PreviewSkeleton />}>
       {resume ? (
         <div className="bg-slate-100">
           <div className="max-w-3xl mx-auto py-10">
