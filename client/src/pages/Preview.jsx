@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { dummyResumeData } from "../constant/content";
+import ResumeLoader from "../components/helpers/ResumeLoader";
 
 function Preview() {
   const [resume, setResume] = useState(null);
@@ -14,7 +15,12 @@ function Preview() {
     renderResume();
   }, []);
 
-  return <Suspense>Preview</Suspense>;
+
+
+  return <Suspense>Preview
+
+       <ResumeLoader />
+  </Suspense>;
 }
 
 export default Preview;
