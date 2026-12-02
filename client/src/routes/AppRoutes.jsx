@@ -1,6 +1,7 @@
 import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import Layout from "../Layout/Layout";
+import NotFoundPage from "../pages/NotFoundPage";
 
 const HomePage = lazy(() => import("../pages/Home"));
 const AuthPage = lazy(() => import("../pages/Auth"));
@@ -18,7 +19,7 @@ function AppRoutes() {
         <Route path="builder/:id" element={<ResumeBuilderPage />} />
       </Route>
       <Route path="/preview/:id" element={<PreviewPage />} /> 
-      <Route path="*"  />
+      <Route path="*"  element={<NotFoundPage />} />
     </Routes>
   );
 }

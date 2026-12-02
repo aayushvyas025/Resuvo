@@ -62,10 +62,6 @@ function ResumeBuilder() {
     handleLoadExistResume();
   }, []);
 
-  if(true) {
-    return <ResumeBuilderSkeleton />
-  }
-
   return (
     <Suspense fallback={<ResumeBuilderSkeleton />}>
       <main>
