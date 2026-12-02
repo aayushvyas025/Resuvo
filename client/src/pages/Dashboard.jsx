@@ -8,6 +8,7 @@ import UsersResumeChip from "../components/helpers/UsersResumeChip";
 import { useNavigate } from "react-router-dom";
 import ResumeBuilderForm from "../components/Form/ResumeBuilderForm";
 import DeleteResumeModal from "../components/helpers/DeleteResumeModal";
+import DashboardSkeleton from "../components/skeletons/DashboardSkeleton";
 
 function Dashboard() {
   const [allResumes, setAllResumes] = useState([]);
@@ -75,8 +76,9 @@ function Dashboard() {
     loadAllResumes();
   }, []);
 
+
   return (
-    <Suspense>
+    <Suspense fallback={<DashboardSkeleton />}>
       <main>
         <div className="max-w-7xl mx-auto px-4 py-8">
           <DashboardGreeting username={"Aayush Vyas"} />

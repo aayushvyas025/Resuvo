@@ -17,7 +17,8 @@ function AppRoutes() {
         <Route index element={<DashboardPage />} />
         <Route path="builder/:id" element={<ResumeBuilderPage />} />
       </Route>
-      <Route path="/preview/:id" element={<PreviewPage />} />
+      <Route path="/preview/:id" element={<PreviewPage />} /> 
+      <Route path="*"  />
     </Routes>
   );
 }
