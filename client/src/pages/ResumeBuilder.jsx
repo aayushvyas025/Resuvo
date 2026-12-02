@@ -9,6 +9,7 @@ import ResumePreview from "../components/ResumeBuilder/ResumePreview";
 import ResumeShareButton from "../components/helpers/ResumeShareButton";
 import ResumePublicButton from "../components/helpers/ResumePublicButton";
 import ResumeDownloadButton from "../components/helpers/ResumeDownloadButton";
+import ResumeBuilderSkeleton from "../components/skeletons/ResumeBuilderSkeleton";
 
 function ResumeBuilder() {
   const [resumeData, setResumeData] = useState({
@@ -61,8 +62,12 @@ function ResumeBuilder() {
     handleLoadExistResume();
   }, []);
 
+  if(true) {
+    return <ResumeBuilderSkeleton />
+  }
+
   return (
-    <Suspense>
+    <Suspense fallback={<ResumeBuilderSkeleton />}>
       <main>
         <DashboardNavigation />
         <div className="max-w-7xl mx-auto px-4 pb-8">
