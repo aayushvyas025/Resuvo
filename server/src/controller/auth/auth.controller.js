@@ -1,6 +1,6 @@
 import User from "#model/users/user.model";
 import { registrationFieldValidation } from "#validations/auth/auth.validation";
-import { hashingPassword } from "../../utils/auth/auth.util";
+import { generateToken, hashingPassword } from "../../utils/auth/auth.util";
 
 /**
  * Controller responsible for registering a new user.
@@ -41,7 +41,7 @@ export const registerUser = async (request, response, next) => {
       password: hashedPassword,
     });
     
-    
+   generateToken();     
 
     return response
       .status(201)
