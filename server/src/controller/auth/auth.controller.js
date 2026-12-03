@@ -33,8 +33,19 @@ export const registerUser = async (request, response, next) => {
         .json({ success: false, message: "User already registered " });
     }
 
-    // create new user 
-     const hashedPassword = await hashingPassword(password); 
+    // create new user
+    const hashedPassword = await hashingPassword(password);
+    const newUser = await User.create({
+      name,
+      email,
+      password: hashedPassword,
+    });
+    
+    
+
+    return response
+      .status(201)
+      .json({ success: true, message: "User register successfully", newUser });
   } catch (error) {
     console.error(`Error, while registering user: ${error.message}`);
     next(error);
