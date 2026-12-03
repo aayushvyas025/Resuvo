@@ -42,15 +42,13 @@ export const registerUser = async (req, res, next) => {
     });
 
     const token = generateToken(newUser._id, res);
+    user.password = undefined; 
 
     return res.status(201).json({
       success: true,
       message: "User register successfully",
       token,
-      newUser: {
-        name: newUser.name,
-        email: newUser.email,
-      },
+      newUser
     });
   } catch (error) {
     console.error(`Error, while registering user: ${error.message}`);
@@ -91,15 +89,17 @@ export const loginUser = async (req, res, next) => {
       return res
         .status(400)
         .json({ success: false, message: "Invalid Password" });
-    }
+    } 
+
+
 
     const token = generateToken(user._id, res);
-
+     user.password = undefined; 
     return response.status(200).json({
       success: true,
       message: "User login successfully",
       token,
-      user: { name: user.name, email: user.email },
+      user
     });
   } catch (error) {
     console.error(`Error, while login user: ${error.message}`);

@@ -1,3 +1,5 @@
+import mongoose from "mongoose";
+
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 export const registrationFieldValidation = ({ name, email, password }) => {
@@ -20,14 +22,17 @@ export const registrationFieldValidation = ({ name, email, password }) => {
   }
 
   if (password.length < 6) {
-    return { isValid: false, message: "Password must be at least 6 characters" };
+    return {
+      isValid: false,
+      message: "Password must be at least 6 characters",
+    };
   }
 
   return { isValid: true, message: null };
-}; 
+};
 
-export const loginFieldValidation = ({email, password}) => {
-   if (typeof email !== "string" || !email.trim()) {
+export const loginFieldValidation = ({ email, password }) => {
+  if (typeof email !== "string" || !email.trim()) {
     return { isValid: false, message: "User email required" };
   }
 
@@ -42,11 +47,14 @@ export const loginFieldValidation = ({email, password}) => {
   }
 
   if (password.length < 6) {
-    return { isValid: false, message: "Password must be at least 6 characters" };
+    return {
+      isValid: false,
+      message: "Password must be at least 6 characters",
+    };
   }
 
-  return { isValid: true, message: null };  
-}
+  return { isValid: true, message: null };
+};
 
 export function isValidEmail(email) {
   const trimmed = String(email).trim();
@@ -55,4 +63,8 @@ export function isValidEmail(email) {
   if (localPart.length > 64) return false;
 
   return EMAIL_REGEX.test(trimmed);
+}
+
+export function validateUserId(id) {
+  return { validId: mongoose.Types.ObjectId.isValid(id) };
 }
