@@ -1,0 +1,20 @@
+import express from "express";
+import "dotenv/config";
+import cors from "cors";
+
+const app = express();
+const port = process.env.BACKEND_PORT || 3000;
+
+app.use(express.json({ limit: "10MB" }));
+if (process.env.NODE_ENV === "development") {
+  app.use(
+    cors({
+      origin: process.env.CLIENT_BASE_URL,
+      credentials: true,
+    }),
+  );
+}
+
+app.listen(port, (request, response) => {
+  console.log(`Server-up and running on http://localhost:${port}`);
+});
