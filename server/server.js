@@ -1,6 +1,7 @@
 import express from "express";
 import "dotenv/config";
 import cors from "cors";
+import configDatabase from "#config/db/db.config";
 
 const app = express();
 const port = process.env.BACKEND_PORT || 3000;
@@ -15,6 +16,15 @@ if (process.env.NODE_ENV === "development") {
   );
 }
 
-app.listen(port, (request, response) => {
-  console.log(`Server-up and running on http://localhost:${port}`);
-});
+async function startServer() {
+  try {
+    await configDatabase();
+    app.listen(port, () => {
+      console.log(`Server-up and running on http://localhost:${port}`);
+    });
+  } catch (error) {
+    console.error(`Error, while start Server: ${error.message}`);
+  }
+}
+
+startServer(); 
