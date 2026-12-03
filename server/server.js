@@ -15,6 +15,13 @@ if (process.env.NODE_ENV === "development") {
   );
 }
 
+app.use((error, request, response, next) => {
+  console.error(error.message);
+  response
+    .status(500)
+    .json({ success: false, message: "Internal server error" });
+});
+
 app.listen(port, (request, response) => {
   console.log(`Server-up and running on http://localhost:${port}`);
 });
