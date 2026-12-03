@@ -6,14 +6,15 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "server": "nodemon server.js",
-    "start":"node server.js"
+    "start": "node server.js"
   },
   "imports": {
     "#config/*": "./src/config/*.js",
     "#controller/*": "./src/controller/*.js",
     "#routes/*": "./src/routes/*.js",
     "#model/*": "./src/model/*.js",
-    "#middleware": "./src/middleware/*.js"
+    "#middleware/*": "./src/middleware/*.js",
+    "#validations/*": "./src/validations/*.js"
   },
   "keywords": [],
   "author": "",
