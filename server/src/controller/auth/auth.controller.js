@@ -57,3 +57,52 @@ export const registerUser = async (req, res, next) => {
     next(error);
   }
 };
+
+/**
+ * @route POST /api/users/login
+ * @param {*Object} req - Express request object containing user login details.
+ * @param {*Object} res - Express response object used to send the login result.
+ * @param {Function} next - Express next function for forwarding errors to error-handling middleware.
+ * @returns {Promise<void>} Sends the login user response.
+ * 
+ */
+
+export const loginUser = async (req, res, next) => {
+  const { email, password } = req.body;
+
+  const { isValid, message } = loginFieldValidation({ email, password });
+
+  if (!isValid) {
+    return res.status(400).json({ success: false, message });
+  }
+
+  try {
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      return res
+        .status(404)
+        .json({ success: false, message: `User doesn't exist` });
+    }
+
+    const isPasswordCorrect = user.comparePassword(password);
+
+    if (!isPasswordCorrect) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Invalid Password" });
+    }
+
+    const token = generateToken(user._id, res);
+
+    return response.status(200).json({
+      success: true,
+      message: "User login successfully",
+      token,
+      user: { name: user.name, email: user.email },
+    });
+  } catch (error) {
+    console.error(`Error, while login user: ${error.message}`);
+    next(error);
+  }
+};

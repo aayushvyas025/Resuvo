@@ -16,11 +16,9 @@ if (process.env.NODE_ENV === "development") {
   );
 }
 
-app.use((error, request, response, next) => {
+app.use((error, req, res, next) => {
   console.error(error.message);
-  response
-    .status(500)
-    .json({ success: false, message: "Internal server error" });
+  res.status(500).json({ success: false, message: "Internal server error" });
 });
 
 async function startServer() {
@@ -34,4 +32,4 @@ async function startServer() {
   }
 }
 
-startServer(); 
+startServer();
