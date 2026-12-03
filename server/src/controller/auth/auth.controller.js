@@ -12,8 +12,8 @@ import { generateToken, hashingPassword } from "../../utils/auth/auth.util";
  * @returns {Promise<void>} Sends the registered user response.
  */
 
-export const registerUser = async (request, response, next) => {
-  const { name, email, password } = request.body;
+export const registerUser = async (req, res, next) => {
+  const { name, email, password } = req.body;
   const { isValid, message } = registrationFieldValidation({
     name,
     email,
@@ -21,14 +21,14 @@ export const registerUser = async (request, response, next) => {
   });
 
   if (!isValid) {
-    return response.status(400).json({ success: false, message });
+    return res.status(400).json({ success: false, message });
   }
 
   try {
     const user = await User.findOne({ email });
 
     if (user) {
-      return response
+      return res
         .status(409)
         .json({ success: false, message: "User already registered " });
     }
@@ -40,12 +40,18 @@ export const registerUser = async (request, response, next) => {
       email,
       password: hashedPassword,
     });
-    
-   generateToken();     
 
-    return response
-      .status(201)
-      .json({ success: true, message: "User register successfully", newUser });
+    const token = generateToken(newUser._id, res);
+
+    return res.status(201).json({
+      success: true,
+      message: "User register successfully",
+      token,
+      newUser: {
+        name: newUser.name,
+        email: newUser.email,
+      },
+    });
   } catch (error) {
     console.error(`Error, while registering user: ${error.message}`);
     next(error);

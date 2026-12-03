@@ -6,7 +6,7 @@ export const hashingPassword = async (password) => {
 };
 
 export const generateToken = (userId, res) => {
-  const token = jwt.sign({ userId }, process.JWT_SECRET, {
+  const token = jwt.sign({ userId }, process.env.JWT_SECRET, {
     expiresIn: "2d",
   });
 
