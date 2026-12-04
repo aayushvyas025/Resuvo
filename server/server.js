@@ -2,6 +2,7 @@ import express from "express";
 import "dotenv/config";
 import cors from "cors";
 import configDatabase from "#config/db/db.config";
+import mainRoutes from "#routes/main.route";
 
 const app = express();
 const port = process.env.BACKEND_PORT || 3000;
@@ -15,6 +16,8 @@ if (process.env.NODE_ENV === "development") {
     }),
   );
 }
+
+app.use("/resuvo/api", mainRoutes);
 
 app.use((error, req, res, next) => {
   console.error(error.message);

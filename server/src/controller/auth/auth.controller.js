@@ -1,11 +1,11 @@
 import User from "#model/users/user.model";
 import { registrationFieldValidation } from "#validations/auth/auth.validation";
-import { generateToken, hashingPassword } from "../../utils/auth/auth.util";
+import { generateToken, hashingPassword } from "#utils/auth/auth.util";
 
 /**
  * Controller responsible for registering a new user.
  *
- * @route POST /api/users/register
+ * @route POST /api/auth/register
  * @param {Object} request - Express request object containing user registration details.
  * @param {Object} response - Express response object used to send the registration result.
  * @param {Function} next - Express next function for forwarding errors to error-handling middleware.
@@ -42,13 +42,13 @@ export const registerUser = async (req, res, next) => {
     });
 
     const token = generateToken(newUser._id, res);
-    user.password = undefined; 
+    user.password = undefined;
 
     return res.status(201).json({
       success: true,
       message: "User register successfully",
       token,
-      newUser
+      newUser,
     });
   } catch (error) {
     console.error(`Error, while registering user: ${error.message}`);
@@ -57,12 +57,12 @@ export const registerUser = async (req, res, next) => {
 };
 
 /**
- * @route POST /api/users/login
+ * @route POST /api/auth/login
  * @param {*Object} req - Express request object containing user login details.
  * @param {*Object} res - Express response object used to send the login result.
  * @param {Function} next - Express next function for forwarding errors to error-handling middleware.
  * @returns {Promise<void>} Sends the login user response.
- * 
+ *
  */
 
 export const loginUser = async (req, res, next) => {
@@ -89,17 +89,15 @@ export const loginUser = async (req, res, next) => {
       return res
         .status(400)
         .json({ success: false, message: "Invalid Password" });
-    } 
-
-
+    }
 
     const token = generateToken(user._id, res);
-     user.password = undefined; 
+    user.password = undefined;
     return response.status(200).json({
       success: true,
       message: "User login successfully",
       token,
-      user
+      user,
     });
   } catch (error) {
     console.error(`Error, while login user: ${error.message}`);
