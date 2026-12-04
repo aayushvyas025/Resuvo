@@ -23,3 +23,7 @@ export const generateToken = (userId, res) => {
 export const clearToken = (res) => {
   res.cookie("JWT_TOKEN", "", { maxAge: 0 });
 };
+
+export const verifyToken = (token) => {
+  return jwt.verify(token, process.env.JWT_SECRET);
+};
