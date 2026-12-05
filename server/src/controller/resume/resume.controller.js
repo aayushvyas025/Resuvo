@@ -1,7 +1,5 @@
 import Resume from "#model/resume/resume.model";
-import {
-  validateRequestUser,
-} from "#validations/auth/auth.validation";
+import { validateRequestUser } from "#validations/auth/auth.validation";
 
 const createResume = async (req, res, next) => {
   const userId = req.userId;
@@ -42,12 +40,32 @@ export const deleteResume = async (req, res, next) => {
   try {
     await Resume.findOneAndDelete({ userId, _id: id });
 
-    return res.status(200).json({ success: true, message: "Resume deleted successfully" });
+    return res
+      .status(200)
+      .json({ success: true, message: "Resume deleted successfully" });
   } catch (error) {
     console.error(`Error, while deleting user resume: ${error.message}`);
     next(error);
   }
-}; 
+};
 
+export const getResumeById = async (req, res, next) => {
+  if (!validateRequestUser(req, res)) return;
+  const userId = req.userId;
+  const { id } = req.params;
+  try {
+    const resume = await Resume.findOne({ userId, _id: id });
+     if(!resume) {
+        return res.status(404).json({success:false, message:'Resume not found'}); 
+     } 
 
+     resume.createdAt = undefined; 
+     resume.updatedAt = undefined; 
 
+     return res.status(200).json({success:true, message:'Resume get successfully', resume}); 
+
+  } catch (error) {
+    console.error(`Error, while get resume by id: ${error.message}`);
+    next(error);
+  }
+};
