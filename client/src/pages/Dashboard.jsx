@@ -45,13 +45,17 @@ function Dashboard() {
   async function handleCreateResume(e) {
     e.preventDefault();
     setActiveModal(null);
-    navigate("builder/demoID01");
+    if (!selectResumeId) return;
+    const resumeId = selectResumeId;
+    navigate(`builder/${resumeId}`);
   }
 
   async function handleUploadResume(e) {
     e.preventDefault();
     setActiveModal(null);
-    navigate("builder/demoID01");
+    if (!selectResumeId) return;
+    const resumeId = selectResumeId;
+    navigate(`builder/${resumeId}`);
   }
 
   async function handleEditResume(e) {
@@ -75,7 +79,6 @@ function Dashboard() {
   useEffect(() => {
     loadAllResumes();
   }, []);
-
 
   return (
     <Suspense fallback={<DashboardSkeleton />}>

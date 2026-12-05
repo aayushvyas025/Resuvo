@@ -68,3 +68,15 @@ export function isValidEmail(email) {
 export function validateUserId(id) {
   return { validId: mongoose.Types.ObjectId.isValid(id) };
 }
+
+export const validateRequestUser = (req, res) => {
+  const { validId } = validateUserId(req.userId);
+
+  if (!validId) {
+    res.status(400).json({ success: false, message: "Invalid userId" });
+
+    return false;
+  }
+
+  return true;
+};

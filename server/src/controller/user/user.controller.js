@@ -1,6 +1,9 @@
 import Resume from "#model/resume/resume.model";
 import User from "#model/users/user.model";
-import { validateUserId } from "#validations/auth/auth.validation";
+import {
+  validateRequestUser,
+  validateUserId,
+} from "#validations/auth/auth.validation";
 
 /**
  * @route GET: /api/users/data
@@ -11,11 +14,7 @@ import { validateUserId } from "#validations/auth/auth.validation";
  */
 export const getUserById = async (req, res, next) => {
   const userId = req.userId;
-  const { validId } = validateUserId(userId);
-
-  if (!validId) {
-    return res.status(400).json({ success: false, message: "Invalid userId" });
-  }
+  if (!validateRequestUser(req, res)) return;
 
   try {
     const user = await User.findById(userId);
@@ -49,25 +48,17 @@ export const getUserById = async (req, res, next) => {
 
 export const getUserResumes = async (req, res, next) => {
   const userId = req.userId;
-  const { validId } = validateUserId(userId);
-
-  if (!validId) {
-    return res.status(400).json({ success: false, message: "Invalid userId" });
-  }
+  if (!validateRequestUser(req, res)) return;
 
   try {
     const resumes = await Resume.find({ userId });
 
-    return res
-      .status(200)
-      .json({
-        success: true,
-        message:
-          resumes.length === 0
-            ? "No resume created"
-            : "Resumes get successfully",
-        resumes,
-      });
+    return res.status(200).json({
+      success: true,
+      message:
+        resumes.length === 0 ? "No resume created" : "Resumes get successfully",
+      resumes,
+    });
   } catch (error) {
     console.error(`Error, while get user resumes: ${error.message}`);
     next(error);
