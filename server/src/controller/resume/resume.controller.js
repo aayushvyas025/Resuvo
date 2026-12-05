@@ -55,17 +55,53 @@ export const getResumeById = async (req, res, next) => {
   const { id } = req.params;
   try {
     const resume = await Resume.findOne({ userId, _id: id });
-     if(!resume) {
-        return res.status(404).json({success:false, message:'Resume not found'}); 
-     } 
+    if (!resume) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Resume not found" });
+    }
 
-     resume.createdAt = undefined; 
-     resume.updatedAt = undefined; 
+    resume.createdAt = undefined;
+    resume.updatedAt = undefined;
 
-     return res.status(200).json({success:true, message:'Resume get successfully', resume}); 
-
+    return res
+      .status(200)
+      .json({ success: true, message: "Resume get successfully", resume });
   } catch (error) {
     console.error(`Error, while get resume by id: ${error.message}`);
     next(error);
   }
 };
+
+/**
+ * @route GET /api/resume/public
+ * @param {*} req
+ * @param {*} res
+ * @param {*} next
+ */
+
+export const getPublicResumeById = async (req, res, next) => {
+  if (!validateRequestUser(req, res)) return;
+  const { id } = req.params;
+  try {
+    const resume = await Resume.findOne({ _id: id, public: true });
+    if (!resume) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Resume not found" });
+    }
+
+    return res
+      .status(200)
+      .json({
+        success: true,
+        message: "Public resume get successfully",
+        resume,
+      });
+  } catch (error) {
+    console.error(`Error, while get resume public property: ${error.message}`);
+    next(error);
+  }
+};
+
+
