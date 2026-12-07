@@ -91,17 +91,50 @@ export const getPublicResumeById = async (req, res, next) => {
         .json({ success: false, message: "Resume not found" });
     }
 
-    return res
-      .status(200)
-      .json({
-        success: true,
-        message: "Public resume get successfully",
-        resume,
-      });
+    return res.status(200).json({
+      success: true,
+      message: "Public resume get successfully",
+      resume,
+    });
   } catch (error) {
     console.error(`Error, while get resume public property: ${error.message}`);
     next(error);
   }
 };
 
+/**
+ *  @route PUT /api/resume/update
+ * @param {*} req
+ * @param {*} res
+ * @param {*} next
+ */
 
+export const updateResume = async (req, res, next) => {
+  if (!validateRequestUser(req, res)) return;
+  const userId = req.userId;
+  const { id, resumeData, removeBackground } = req.body;
+  const image = req.file;
+  try {
+    const jsonFormatResumeData = JSON.parse(resumeData);
+    const updatedResume = await Resume.findOneAndUpdate(
+      { userId, _id: id },
+      jsonFormatResumeData,
+      { new: true },
+    );
+
+    if (!updatedResume) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Resume not found" });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Resume updated successfully",
+      updatedResume,
+    });
+  } catch (error) {
+    console.error(`Error, while update resume: ${error.message}`);
+    next(error);
+  }
+};
