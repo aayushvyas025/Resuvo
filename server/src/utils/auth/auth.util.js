@@ -1,6 +1,13 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
+const cookieOptions = {
+  httpOnly: true,
+  sameSite: "strict",
+  secure: process.env.NODE_ENV === "production",
+  path: "/",
+};
+
 export const hashingPassword = async (password) => {
   return await bcrypt.hash(password, 10);
 };
@@ -12,16 +19,14 @@ export const generateToken = (userId, res) => {
 
   res.cookie("JWT_TOKEN", token, {
     maxAge: 2 * 24 * 60 * 60 * 1000,
-    httpOnly: true,
-    sameSite: "strict",
-    secure: process.env.NODE_ENV !== "development",
+    ...cookieOptions,
   });
 
   return token;
 };
 
 export const clearToken = (res) => {
-  res.cookie("JWT_TOKEN", "", { maxAge: 0 });
+  res.clearCookie("JWT_TOKEN", cookieOptions);
 };
 
 export const verifyToken = (token) => {
