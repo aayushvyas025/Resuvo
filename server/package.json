@@ -15,13 +15,14 @@
     "#model/*": "./src/model/*.js",
     "#middleware/*": "./src/middleware/*.js",
     "#validations/*": "./src/validations/*.js",
-    "#utils/*":"./src/utils/*.js"
+    "#utils/*": "./src/utils/*.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@imagekit/nodejs": "^7.15.0",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
