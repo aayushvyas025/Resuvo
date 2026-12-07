@@ -1,6 +1,10 @@
 import User from "#model/users/user.model";
 import { registrationFieldValidation } from "#validations/auth/auth.validation";
-import { generateToken, hashingPassword } from "#utils/auth/auth.util";
+import {
+  clearToken,
+  generateToken,
+  hashingPassword,
+} from "#utils/auth/auth.util";
 
 /**
  * Controller responsible for registering a new user.
@@ -101,6 +105,18 @@ export const loginUser = async (req, res, next) => {
     });
   } catch (error) {
     console.error(`Error, while login user: ${error.message}`);
+    next(error);
+  }
+};
+
+export const logoutUser = async (req, res, next) => {
+  try {
+    clearToken(res);
+    return res
+      .status(200)
+      .json({ success: true, message: "User logout successfully" });
+  } catch (error) {
+    console.error(`Error, while logout user: ${error.message}`);
     next(error);
   }
 };
