@@ -1,3 +1,5 @@
+import fs from "fs";
+import imageUploader from "#config/image-kit/imageKit.config";
 import Resume from "#model/resume/resume.model";
 import { validateRequestUser } from "#validations/auth/auth.validation";
 
@@ -114,8 +116,25 @@ export const updateResume = async (req, res, next) => {
   const userId = req.userId;
   const { id, resumeData, removeBackground } = req.body;
   const image = req.file;
+
   try {
     const jsonFormatResumeData = JSON.parse(resumeData);
+    if (image) {
+      const imageBufferData = fs.createReadStream(image.path);
+      const response = await imageUploader.files.upload({
+        file: imageBufferData,
+        fileName: "resume.png",
+        folder: "user-resumes",
+        transformation: {
+          pre:
+            "w-300,h-300,fo-face,z-0.75" +
+            (removeBackground ? ",e-bgremove" : ""),
+        },
+      });
+
+      jsonFormatResumeData.personal_info.image = response.url;
+    }
+
     const updatedResume = await Resume.findOneAndUpdate(
       { userId, _id: id },
       jsonFormatResumeData,
