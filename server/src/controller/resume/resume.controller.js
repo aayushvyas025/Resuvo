@@ -3,7 +3,14 @@ import imageUploader from "#config/image-kit/imageKit.config";
 import Resume from "#model/resume/resume.model";
 import { validateRequestUser } from "#validations/auth/auth.validation";
 
-const createResume = async (req, res, next) => {
+/**
+ * @route POST /api/resume/create
+ * @param {*} req
+ * @param {*} res
+ * @param {*} next
+ * @returns
+ */
+export const createResume = async (req, res, next) => {
   const userId = req.userId;
   const { title } = request.body;
   if (!validateRequestUser(req, res)) return;
@@ -29,7 +36,7 @@ const createResume = async (req, res, next) => {
 };
 
 /**
- *  @route DELETE: /api/resume/delete
+ *  @route DELETE: /api/resume/delete/:id
  * @param {*} req
  * @param {*} res
  * @param {*} next
@@ -50,6 +57,14 @@ export const deleteResume = async (req, res, next) => {
     next(error);
   }
 };
+
+/**
+ * @route /api/resume/:id
+ * @param {*} req
+ * @param {*} res
+ * @param {*} next
+ * @returns
+ */
 
 export const getResumeById = async (req, res, next) => {
   if (!validateRequestUser(req, res)) return;
@@ -76,7 +91,7 @@ export const getResumeById = async (req, res, next) => {
 };
 
 /**
- * @route GET /api/resume/public
+ * @route GET /api/resume/public/:id
  * @param {*} req
  * @param {*} res
  * @param {*} next
@@ -105,7 +120,7 @@ export const getPublicResumeById = async (req, res, next) => {
 };
 
 /**
- *  @route PUT /api/resume/update
+ *  @route PUT /api/resume/update/:id
  * @param {*} req
  * @param {*} res
  * @param {*} next
