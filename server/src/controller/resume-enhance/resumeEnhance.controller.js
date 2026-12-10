@@ -26,16 +26,16 @@ export const enhanceProfessionalSummary = async (req, res, next) => {
       prompt: resumeEnhancePrompts.professionalSummary,
       content: userContent,
     });
-   
-   if(!enhanceProfessionalSummary) {
-     return res.status(502).json({
+
+    if (!enhanceProfessionalSummary) {
+      return res.status(502).json({
         success: false,
         message: "Unable to generate enhanced professional summary",
       });
-   }
+    }
     return response.status(201).json({
       success: true,
-      message: "Enhance professional summary successfully",
+      message: "Enhance professional summary generated successfully",
       enhanceProfessionalSummary,
     });
   } catch (error) {
@@ -63,7 +63,24 @@ export const enhanceJobDescription = async (req, res, next) => {
     });
   }
   try {
-    const response = await geminiAi.chat.completions.create({});
+    const enhanceJobDescription = await promptAI({
+      prompt: resumeEnhancePrompts.jobDescription,
+      content: userContent,
+    });
+    if (!enhanceJobDescription) {
+      return res.status(502).json({
+        success: false,
+        message: '"Unable to generate enhanced  job description',
+      });
+    }
+
+    return res
+      .status(201)
+      .json({
+        success: true,
+        message: "Enhance professional summary generated successfully",
+        enhanceJobDescription,
+      });
   } catch (error) {
     console.error(
       `Error, while enhancing resume job description: ${error.message}`,
