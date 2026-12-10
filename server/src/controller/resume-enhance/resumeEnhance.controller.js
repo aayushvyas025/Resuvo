@@ -11,7 +11,6 @@ import { validateRequestUser } from "#validations/auth/auth.validation";
  */
 export const enhanceProfessionalSummary = async (req, res, next) => {
   if (!validateRequestUser(req, res)) return;
-  const userId = req.userId;
   const { userContent } = request.body;
 
   if (!userContent) {
@@ -46,3 +45,30 @@ export const enhanceProfessionalSummary = async (req, res, next) => {
     next(error);
   }
 };
+
+
+/**
+ * @route POST: api/enhance/resume/job-description
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ */
+
+export const enhanceJobDescription = async (req, res, next) => {
+    if(!validateRequestUser(req, res)) return; 
+    const {userContent} = req.body; 
+     if (!userContent) {
+    return response.status(400).json({
+      success: false,
+      message: "Resume Job description required",
+    });
+  }
+ try {
+    const response = await geminiAi.chat.completions.create({
+        
+    })
+ } catch (error) {
+    console.error(`Error, while enhancing resume job description: ${error.message}`); 
+    next(error); 
+ }
+}
