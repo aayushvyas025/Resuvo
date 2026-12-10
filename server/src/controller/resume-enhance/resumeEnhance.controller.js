@@ -4,10 +4,10 @@ import { validateRequestUser } from "#validations/auth/auth.validation";
 
 /**
  * @route POST: /api/enhance/resume/professional-summary
- * @param {*} req 
- * @param {*} res 
- * @param {*} next 
- * @returns 
+ * @param {*} req
+ * @param {*} res
+ * @param {*} next
+ * @returns
  */
 export const enhanceProfessionalSummary = async (req, res, next) => {
   if (!validateRequestUser(req, res)) return;
@@ -15,23 +15,31 @@ export const enhanceProfessionalSummary = async (req, res, next) => {
   const { userContent } = request.body;
 
   if (!userContent) {
-    return response
-      .status(400)
-      .json({
-        success: false,
-        message: "Resume professional summary required",
-      });
-  } 
+    return response.status(400).json({
+      success: false,
+      message: "Resume professional summary required",
+    });
+  }
 
-  try { 
-    await geminiAi.chat.completions.create({
-        model:process.env.GEMINI_MODEL,
-        messages:[
-            {role:'system', content:resumeEnhancePrompts.professionalSummary},
-            {role:'user', content:userContent}
-        ]
-    })
-   } catch (error) {
+  try {
+    const response = await geminiAi.chat.completions.create({
+      model: process.env.GEMINI_MODEL,
+      messages: [
+        { role: "system", content: resumeEnhancePrompts.professionalSummary },
+        { role: "user", content: userContent },
+      ],
+    });
+
+    const enhanceProfessionalSummary = response.choices[0].message;
+
+    return response
+      .status(201)
+      .json({
+        success: true,
+        message: "Enhance professional summary successfully",
+        enhanceProfessionalSummary,
+      });
+  } catch (error) {
     console.error(
       `Error, while enhancing resume professional summary: ${error.message}`,
     );
