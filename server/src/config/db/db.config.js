@@ -19,7 +19,7 @@ async function configDatabase() {
     console.log(`Database Host: ${db.connection.host}`);
   } catch (error) {
     console.error(`Error, while config database: ${error.message}`);
-    process.exist(1);
+    process.exit(1);
   }
 }
 

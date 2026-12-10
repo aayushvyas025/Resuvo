@@ -1,5 +1,6 @@
-import { resumeEnhancePrompts } from "#constant/prompts/prompts.constant";
+import Resume from "#model/resume/resume.model";
 import { promptAI } from "#utils/prompt/prompt.util";
+import { resumeEnhancePrompts } from "#constant/prompts/prompts.constant";
 import { validateRequestUser } from "#validations/auth/auth.validation";
 
 /**
@@ -93,7 +94,7 @@ export const enhanceJobDescription = async (req, res, next) => {
  * @param {*} next
  */
 
-const enhanceUploadResume = async (req, res, next) => {
+export const enhanceUploadResume = async (req, res, next) => {
   if (!validateRequestUser(req, res)) return;
   const userId = req.userId;
   const { resumeText, title } = req.body;
@@ -101,13 +102,27 @@ const enhanceUploadResume = async (req, res, next) => {
   if (!resumeText.trim()) {
     return res
       .status(400)
-      .json({ success: false, message: "Resume text required" });
+      .json({ success: false, message: "Missing required fields" });
   }
 
   try {
-    const extractResumeData = promptAI({
+    const response = await promptAI({
       prompt: resumeEnhancePrompts.resumeUpload,
-      content: `extract data from this resume: ${resumeText}`,
+      content: resumeEnhancePrompts.userResumePrompt(resumeText),
+      jsonFormat: true,
+    });
+
+    const extractedResumeData = JSON.parse(response);
+    const newResume = await Resume.create({
+      userId,
+      title,
+      ...extractedResumeData,
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "Resume upload successfully",
+      resumeId: newResume._id,
     });
   } catch (error) {
     console.error(`Error, while uploading resume: ${error.message}`);
