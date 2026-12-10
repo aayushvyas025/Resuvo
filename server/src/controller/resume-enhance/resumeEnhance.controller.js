@@ -1,4 +1,3 @@
-import geminiAi from "#config/gemini-ai/gemini.config";
 import { resumeEnhancePrompts } from "#constant/prompts/prompts.constant";
 import { promptAI } from "#utils/prompt/prompt.util";
 import { validateRequestUser } from "#validations/auth/auth.validation";
@@ -74,17 +73,44 @@ export const enhanceJobDescription = async (req, res, next) => {
       });
     }
 
-    return res
-      .status(201)
-      .json({
-        success: true,
-        message: "Enhance professional summary generated successfully",
-        enhanceJobDescription,
-      });
+    return res.status(201).json({
+      success: true,
+      message: "Enhance professional summary generated successfully",
+      enhanceJobDescription,
+    });
   } catch (error) {
     console.error(
       `Error, while enhancing resume job description: ${error.message}`,
     );
+    next(error);
+  }
+};
+
+/**
+ * @route: PUT /api/enhance/resume/upload
+ * @param {*} req
+ * @param {*} res
+ * @param {*} next
+ */
+
+const enhanceUploadResume = async (req, res, next) => {
+  if (!validateRequestUser(req, res)) return;
+  const userId = req.userId;
+  const { resumeText, title } = req.body;
+
+  if (!resumeText.trim()) {
+    return res
+      .status(400)
+      .json({ success: false, message: "Resume text required" });
+  }
+
+  try {
+    const extractResumeData = promptAI({
+      prompt: resumeEnhancePrompts.resumeUpload,
+      content: `extract data from this resume: ${resumeText}`,
+    });
+  } catch (error) {
+    console.error(`Error, while uploading resume: ${error.message}`);
     next(error);
   }
 };
