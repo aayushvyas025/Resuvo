@@ -1,5 +1,6 @@
 import geminiAi from "#config/gemini-ai/gemini.config";
 import { resumeEnhancePrompts } from "#constant/prompts/prompts.constant";
+import { promptAI } from "#utils/prompt/prompt.util";
 import { validateRequestUser } from "#validations/auth/auth.validation";
 
 /**
@@ -21,23 +22,22 @@ export const enhanceProfessionalSummary = async (req, res, next) => {
   }
 
   try {
-    const response = await geminiAi.chat.completions.create({
-      model: process.env.GEMINI_MODEL,
-      messages: [
-        { role: "system", content: resumeEnhancePrompts.professionalSummary },
-        { role: "user", content: userContent },
-      ],
+    const enhanceProfessionalSummary = await promptAI({
+      prompt: resumeEnhancePrompts.professionalSummary,
+      content: userContent,
     });
-
-    const enhanceProfessionalSummary = response.choices[0].message;
-
-    return response
-      .status(201)
-      .json({
-        success: true,
-        message: "Enhance professional summary successfully",
-        enhanceProfessionalSummary,
+   
+   if(!enhanceProfessionalSummary) {
+     return res.status(502).json({
+        success: false,
+        message: "Unable to generate enhanced professional summary",
       });
+   }
+    return response.status(201).json({
+      success: true,
+      message: "Enhance professional summary successfully",
+      enhanceProfessionalSummary,
+    });
   } catch (error) {
     console.error(
       `Error, while enhancing resume professional summary: ${error.message}`,
@@ -46,29 +46,28 @@ export const enhanceProfessionalSummary = async (req, res, next) => {
   }
 };
 
-
 /**
  * @route POST: api/enhance/resume/job-description
- * @param {*} req 
- * @param {*} res 
- * @param {*} next 
+ * @param {*} req
+ * @param {*} res
+ * @param {*} next
  */
 
 export const enhanceJobDescription = async (req, res, next) => {
-    if(!validateRequestUser(req, res)) return; 
-    const {userContent} = req.body; 
-     if (!userContent) {
+  if (!validateRequestUser(req, res)) return;
+  const { userContent } = req.body;
+  if (!userContent) {
     return response.status(400).json({
       success: false,
       message: "Resume Job description required",
     });
   }
- try {
-    const response = await geminiAi.chat.completions.create({
-        
-    })
- } catch (error) {
-    console.error(`Error, while enhancing resume job description: ${error.message}`); 
-    next(error); 
- }
-}
+  try {
+    const response = await geminiAi.chat.completions.create({});
+  } catch (error) {
+    console.error(
+      `Error, while enhancing resume job description: ${error.message}`,
+    );
+    next(error);
+  }
+};
