@@ -88,7 +88,7 @@ export const enhanceJobDescription = async (req, res, next) => {
 };
 
 /**
- * @route: PUT /api/enhance/resume/upload
+ * @route: POST /api/enhance/resume/upload
  * @param {*} req
  * @param {*} res
  * @param {*} next
