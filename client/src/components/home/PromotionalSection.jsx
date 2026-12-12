@@ -19,7 +19,7 @@ function PromotionalSection() {
 
         <div className="flex items-center mt-6">
           <Link
-            to={"/auth?state=register"}
+            to={"/app?state=register"}
             className="group flex items-center gap-2 px-7 py-2.5 active:scale-95 transition-all duration-500 border-1 border-slate-300 rounded-xl hover:bg-slate-100 hover:text-indigo-700"
           >
             Explore Features
