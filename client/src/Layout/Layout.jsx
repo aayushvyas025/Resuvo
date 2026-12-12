@@ -1,8 +1,10 @@
+import { lazy } from "react";
 import { Outlet } from "react-router-dom";
 import NavLayout from "../components/NavLayout";
 import { useSelector } from "react-redux";
 import ResumeLoader from "../components/helpers/ResumeLoader";
-import Auth from "../pages/Auth";
+
+const AuthPage = lazy(() => import("../pages/Auth"));
 
 function Layout() {
   const { user, loading } = useSelector((state) => state.auth);
@@ -19,7 +21,7 @@ function Layout() {
         </>
       ) : (
         <>
-          <Auth />
+          <AuthPage />
         </>
       )}
     </div>
