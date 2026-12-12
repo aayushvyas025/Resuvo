@@ -1,3 +1,5 @@
+import API from "../config/apiConfig";
+
 const getUserData = async() => {
     const token = localStorage.getItem('JWT_TOKEN'); 
     
@@ -6,7 +8,7 @@ const getUserData = async() => {
     }
 
     try {
-        // const {data} = await 
+        const {data} = await API.get('/')
         
     } catch (error) {
         console.error(`Error, while get user data: ${error.message}`); 
