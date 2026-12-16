@@ -1,12 +1,20 @@
 import { Link, useNavigate } from "react-router-dom";
 import appLogo from "../assets/app-logo.png";
 import { LogOut } from "lucide-react";
+import { useSelector } from "react-redux";
+import useAuthAPI from "../../apis/authService";
+import toast from "react-hot-toast";
 
-function NavLayout() {
-  const user = { name: "Aayush Vyas" };
+function DashboardNav() {
+  const { user } = useSelector((state) => state.auth);
+  const { logoutUser } = useAuthAPI();
   const navigate = useNavigate();
 
-  function handleLogoutUser() {
+  async function handleLogoutUser() {
+    // const { success, message } = await logoutUser();
+    // if (!success) {
+    //   toast.error(message);
+    // }
     navigate("/");
   }
 
@@ -35,4 +43,4 @@ function NavLayout() {
   );
 }
 
-export default NavLayout;
+export default DashboardNav;

@@ -81,8 +81,7 @@ export const testimonials = [
   {
     id: 1,
     user: "Nayan Rajora",
-    image:
-      "https://instagram.fbho3-3.fna.fbcdn.net/v/t51.2885-19/474104131_472127082607582_8420408768093609965_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=GENBQhzeMwynZa0BAO3fzU0pTdt0bkULAAAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=cXKag7RbXR8Q7kNvwGTlLaG&_nc_oc=AdptygyQNUezgJrkzkuNv8mAvyn2wlPSoTkbdvt_w1JAss9UFiDU7_F4aIC2n02EBW8&_nc_zt=24&_nc_ht=instagram.fbho3-3.fna&_nc_ss=7b6a8&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQTOcgr1UbzUjkcse4efjx2VbXBVjQcB2M5cyyagPHmG5g&oe=6AFD208A",
+    image:"https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200",
     date: "10 March 2026",
     icon: Array.from({ length: 5 }).fill(
       <Star className="size-4 text-indigo-700" />,
@@ -93,7 +92,7 @@ export const testimonials = [
     id: 2,
     user: "Saijal Vyas",
     image:
-      "https://instagram.fbho3-3.fna.fbcdn.net/v/t51.82787-19/832527461_18354831505174471_7576051973200890616_n.jpg?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=GGVcnzHHL8c7nzVBAPhKiUYhiyNpbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=VvO-h1mZnIsQ7kNvwF8wZsp&_nc_oc=AdoATbUmcz6qsH87wDGtBIOkWAPQoCXT9JhhDK2yXVZG4fPgnfy0aPMCzwKXXPlFZsg&_nc_zt=24&_nc_ht=instagram.fbho3-3.fna&_nc_gid=2m9KJD4HwVbM9VPOIxcTqA&_nc_ss=7b6a8&_nc_ct=RQosPBUCFQIAAAA&oh=00_AQTxhOz0yxdOw6xxlzuy_q3iedx4B9dttJbMTVID-X_9kw&oe=6AFCF1FE",
+      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200",
     date: "25 Oct 2026",
     icon: Array.from({ length: 5 }).fill(
       <Star className="size-4 text-indigo-700" />,

@@ -1,6 +1,5 @@
 import { lazy } from "react";
 import { Outlet } from "react-router-dom";
-import NavLayout from "../components/NavLayout";
 import { useSelector } from "react-redux";
 import ResumeLoader from "../components/helpers/ResumeLoader";
 

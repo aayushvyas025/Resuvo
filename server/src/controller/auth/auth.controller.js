@@ -100,7 +100,7 @@ export const loginUser = async (req, res, next) => {
 
     const token = generateToken(user._id, res);
     user.password = undefined;
-    return response.status(200).json({
+    return res.status(200).json({
       success: true,
       message: "User login successfully",
       token,
