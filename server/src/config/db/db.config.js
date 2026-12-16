@@ -1,7 +1,9 @@
+import dns from "node:dns";
 import mongoose from "mongoose";
 
 async function configDatabase() {
   try {
+     dns.setServers(["8.8.8.8", "1.1.1.1"]);
     mongoose.connection.on("connected", () =>
       console.log(`Database Connected Successfully`),
     );
