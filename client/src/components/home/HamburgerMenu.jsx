@@ -1,6 +1,9 @@
 import { Menu } from "lucide-react";
+import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 
 function HamburgerMenu({ openMenu, setOpenMenu }) {
+  const { user } = useSelector((state) => state.auth);
   return (
     <>
       <button
@@ -25,6 +28,11 @@ function HamburgerMenu({ openMenu, setOpenMenu }) {
         <a href="#cta" className="text-white">
           Contact
         </a>
+        {user && (
+          <Link to="/app" className="text-white">
+            Dashboard
+          </Link>
+        )}
         <button
           onClick={() => setOpenMenu(false)}
           className="active:ring-3 active:ring-white aspect-square size-10 p-1 items-center justify-center bg-indigo-600 hover:bg-indigo-700 transition text-white rounded-md flex"

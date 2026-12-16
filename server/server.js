@@ -7,12 +7,8 @@ import mainRoutes from "#routes/main.route";
 const app = express();
 const port = process.env.BACKEND_PORT || 3000; 
 
-console.log(process.env.NODE_ENV === "development");
-console.log(process.env.CLIENT_BASE_URL)
-
 app.use(express.json({ limit: "10MB" }));
 if (process.env.NODE_ENV === "development") {
-  console.log('CORS Working')
   app.use(
     cors({
       origin: process.env.CLIENT_BASE_URL,
