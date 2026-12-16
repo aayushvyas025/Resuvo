@@ -7,7 +7,7 @@ import {
   logout,
 } from "../store/features/authSlice";
 
-const useAuthAPI = () => {
+const useUserAPI = () => {
   const dispatch = useDispatch();
 
   const getUserData = async () => {
@@ -55,4 +55,4 @@ const useAuthAPI = () => {
   return { getUserData };
 };
 
-export default useAuthAPI;
+export default useUserAPI;

@@ -1,7 +1,8 @@
-import { lazy } from "react";
+import { lazy, useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 import Layout from "../Layout/Layout";
 import NotFoundPage from "../pages/NotFoundPage";
+import useUserAPI from "../apis/userService";
 
 const HomePage = lazy(() => import("../pages/Home"));
 const AuthPage = lazy(() => import("../pages/Auth"));
@@ -10,6 +11,12 @@ const PreviewPage = lazy(() => import("../pages/Preview"));
 const ResumeBuilderPage = lazy(() => import("../pages/ResumeBuilder"));
 
 function AppRoutes() {
+const {getUserData} = useUserAPI();
+
+useEffect(() => {
+  getUserData(); 
+}, [])
+
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
