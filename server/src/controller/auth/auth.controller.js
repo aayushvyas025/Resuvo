@@ -1,5 +1,8 @@
 import User from "#model/users/user.model";
-import { registrationFieldValidation } from "#validations/auth/auth.validation";
+import {
+  loginFieldValidation,
+  registrationFieldValidation,
+} from "#validations/auth/auth.validation";
 import {
   clearToken,
   generateToken,
@@ -46,7 +49,7 @@ export const registerUser = async (req, res, next) => {
     });
 
     const token = generateToken(newUser._id, res);
-    user.password = undefined;
+    newUser.password = undefined;
 
     return res.status(201).json({
       success: true,
@@ -114,7 +117,7 @@ export const logoutUser = async (req, res, next) => {
     clearToken(res);
     return res
       .status(200)
-      .json({ success: true, message: "User logout successfully" });
+      .json({ success: true, message: "User logout successfully", user: null });
   } catch (error) {
     console.error(`Error, while logout user: ${error.message}`);
     next(error);

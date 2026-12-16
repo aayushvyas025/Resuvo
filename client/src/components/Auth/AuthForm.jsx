@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import Input from "../helpers/Input";
 import { Lock, Mail, User } from "lucide-react";
 import useAuthAPI from "../../apis/authService";
@@ -6,51 +7,59 @@ import toast from "react-hot-toast";
 import { authFieldsValidation } from "../../validations/authValidator";
 
 function AuthForm() {
-  const query = new URLSearchParams(window.location.search);
-  const urlState = query.get("state");
-  const [formState, setFormState] = useState(urlState);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlState = searchParams.get("state");
+  const [formState, setFormState] = useState(
+    ["login", "register"].includes(urlState) ? urlState : "login",
+  );
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
   });
-  const { userAuth } = useAuthAPI();
 
-  // const handleUserAuth = async () => {
-  //   const { isValid, message: validationMessage } = authFieldsValidation(
-  //     urlState,
-  //     formData,
-  //   );
-  //   if (!isValid) {
-  //     toast.error(validationMessage);
-  //     return;
-  //   }
-  //   try {
-  //     const { success, message } = await userAuth(urlState, formData);
-  //     if (!success) {
-  //       toast.error(message);
-  //       return;
-  //     }
-  //     toast.success(message);
-  //   } catch (error) {
-  //     toast.error(
-  //       error.response?.data?.message ||
-  //         error.message ||
-  //         "Authentication failed",
-  //     );
-  //   }
-  // };
+  const handleAuthState = () => {
+    const nextState = (formState === "login" ? "register" : "login");
+    setFormState(nextState);
+    setSearchParams({ state: nextState });
+  };
+  const { userAuth } = useAuthAPI();
+  const handleUserAuth = async () => {
+    const { isValid, message: validationMessage } = authFieldsValidation(
+      formState,
+      formData,
+    );
+    if (!isValid) {
+      toast.error(validationMessage);
+      return;
+    }
+    try {
+      const { success, message } = await userAuth(formState, formData);
+      if (!success) {
+        toast.error(message);
+        return;
+      }
+      toast.success(message);
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message ||
+          error.message ||
+          "Authentication failed",
+      );
+    }
+  };
 
   function handleSubmit(e) {
     e.preventDefault();
-    // handleUserAuth(); 
+    handleUserAuth();
   }
 
   return (
     <form
       className="max-w-xl w-full text-center border border-indigo-300/60 rounded-2xl px-8 bg-white"
       onSubmit={handleSubmit}
+      noValidate
     >
       <h1 className="text-gray-900 text-3xl mt-10 font-medium">
         {formState === "login" ? "Login" : "Sign Up"}
@@ -105,9 +114,7 @@ function AuthForm() {
           <button
             className="text-indigo-500"
             type="button"
-            onClick={() =>
-              setFormState(formState === "login" ? "register" : "login")
-            }
+            onClick={handleAuthState}
           >
             {formState === "login" ? "Sign Up" : "Sign In"}
           </button>
