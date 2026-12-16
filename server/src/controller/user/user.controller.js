@@ -2,7 +2,6 @@ import Resume from "#model/resume/resume.model";
 import User from "#model/users/user.model";
 import {
   validateRequestUser,
-  validateUserId,
 } from "#validations/auth/auth.validation";
 
 /**

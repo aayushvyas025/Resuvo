@@ -18,7 +18,7 @@ const useUserAPI = () => {
 
       if (!token) {
         dispatch(logout());
-         return null;
+        return null;
       }
       const { data } = await API.get("/users/data", {
         headers: {
@@ -26,11 +26,11 @@ const useUserAPI = () => {
         },
       });
 
-      if (!data?.user) {
+      if (!data?.userId) {
         throw new Error("User data not found");
       }
 
-      dispatch(login({ token, user: data.user }));
+      dispatch(login({ token, user: data.userId }));
 
       return { success: data.success, message: data.message, user: data.user };
     } catch (error) {
