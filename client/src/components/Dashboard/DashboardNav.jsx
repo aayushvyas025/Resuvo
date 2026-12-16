@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import appLogo from "../assets/app-logo.png";
+import appLogo from "../../assets/app-logo.png";
 import { LogOut } from "lucide-react";
 import { useSelector } from "react-redux";
 import useAuthAPI from "../../apis/authService";
@@ -11,10 +11,10 @@ function DashboardNav() {
   const navigate = useNavigate();
 
   async function handleLogoutUser() {
-    // const { success, message } = await logoutUser();
-    // if (!success) {
-    //   toast.error(message);
-    // }
+    const { success, message } = await logoutUser();
+    if (!success) {
+      toast.error(message);
+    }
     navigate("/");
   }
 
