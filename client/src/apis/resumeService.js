@@ -19,8 +19,7 @@ const useResumeAPI = () => {
     setApiError({ loading: true, error: null });
     try {
     } catch (error) {
-      getErrorMessage(error);
-      setApiError((state) => ({ ...state, error: message }));
+      setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
     } finally {
       setApiError((state) => ({
         ...state,
@@ -44,7 +43,11 @@ const useResumeAPI = () => {
             Authorization: token,
           },
         },
-      );
+      ); 
+
+      console.log("Complete API response:", data);
+console.log("Success:", data.success);
+console.log("New Resume:", data.newResume);
 
       if (!data.success || !data.newResume) {
         throw new Error(data.message || "New Resume not created");
@@ -56,8 +59,8 @@ const useResumeAPI = () => {
         newResume: data.newResume,
       };
     } catch (error) {
-      getErrorMessage(error);
-      setApiError((state) => ({ ...state, error: message }));
+      console.error(`Error while creating resume: ${error.message}`);
+      setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
       throw error;
     } finally {
       setApiError((state) => ({
@@ -72,7 +75,7 @@ const useResumeAPI = () => {
     try {
     } catch (error) {
       const message = "";
-      setApiError((state) => ({ ...state, error: message }));
+      setApiError((state) => ({ ...state, error:getErrorMessage(error) }));
     } finally {
       setApiError((state) => ({
         ...state,
@@ -86,7 +89,7 @@ const useResumeAPI = () => {
     try {
     } catch (error) {
       const message = "";
-      setApiError((state) => ({ ...state, error: message }));
+      setApiError((state) => ({ ...state, error:getErrorMessage(error)}));
     } finally {
       setApiError((state) => ({
         ...state,
@@ -100,7 +103,7 @@ const useResumeAPI = () => {
     try {
     } catch (error) {
       const message = "";
-      setApiError((state) => ({ ...state, error: message }));
+      setApiError((state) => ({ ...state, error:getErrorMessage(error)}));
     } finally {
       setApiError((state) => ({
         ...state,

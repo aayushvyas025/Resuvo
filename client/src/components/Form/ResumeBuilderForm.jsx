@@ -14,6 +14,7 @@ function ResumeBuilderForm({
 }) {
   return (
     <form
+    noValidate
       onSubmit={onSubmit}
       onClick={onClose}
       className="fixed inset-0 bg-black/70 backdrop-blur bg-opacity-50 z-10 flex items-center justify-center"

@@ -62,12 +62,16 @@ function Dashboard() {
 
       if (!success) {
         toast.error(message);
+        return;
       }
 
       setAllResumes([...allResumes, newResume]);
       setResumeTitle("");
       setActiveModal(null);
-    } catch (error) {}
+      navigate(`/app/builder/${newResume._id}`);
+    } catch (error) {
+      console.error(`Error while creating resume: ${error.message}`);
+    }
   }
 
   async function handleUploadResume(e) {

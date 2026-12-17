@@ -12,7 +12,7 @@ import { validateRequestUser } from "#validations/auth/auth.validation";
  */
 export const createResume = async (req, res, next) => {
   const userId = req.userId;
-  const { title } = request.body;
+  const { title } = req.body;
   if (!validateRequestUser(req, res)) return;
 
   if (typeof title !== "string" || !title.trim()) {
@@ -27,7 +27,7 @@ export const createResume = async (req, res, next) => {
     return res.status(201).json({
       success: true,
       message: "Resume created successfully",
-      resume: newResume,
+      newResume,
     });
   } catch (error) {
     console.error(`Error, while creating new resume: ${error.message}`);
