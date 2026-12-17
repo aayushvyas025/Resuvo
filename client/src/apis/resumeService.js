@@ -45,10 +45,6 @@ const useResumeAPI = () => {
         },
       ); 
 
-      console.log("Complete API response:", data);
-console.log("Success:", data.success);
-console.log("New Resume:", data.newResume);
-
       if (!data.success || !data.newResume) {
         throw new Error(data.message || "New Resume not created");
       }
