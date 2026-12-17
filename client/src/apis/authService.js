@@ -29,15 +29,14 @@ const useAuthAPI = () => {
     try {
       const { data } = await API.post(`/auth/${state}`, userInfo);
 
-      if (!data.token) {
-        localStorage.setItem("JWT_TOKEN", data.token);
-      }
-
       const user = state === "register" ? data.newUser : data.user;
 
       if (!data.success || !data.token || !user) {
         throw new Error(data.message || "Invalid authentication response");
       }
+
+    localStorage.setItem("JWT_TOKEN", data.token);
+
 
       dispatch(
         login({
