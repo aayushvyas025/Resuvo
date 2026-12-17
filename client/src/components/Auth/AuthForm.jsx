@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Input from "../helpers/Input";
 import { Lock, Mail, User } from "lucide-react";
 import useAuthAPI from "../../apis/authService";
@@ -18,9 +18,9 @@ function AuthForm() {
     email: "",
     password: "",
   });
-
+  const navigate = useNavigate();
   const handleAuthState = () => {
-    const nextState = (formState === "login" ? "register" : "login");
+    const nextState = formState === "login" ? "register" : "login";
     setFormState(nextState);
     setSearchParams({ state: nextState });
   };
@@ -41,6 +41,7 @@ function AuthForm() {
         return;
       }
       toast.success(message);
+      navigate("/app", { replace: true });
     } catch (error) {
       toast.error(
         error.response?.data?.message ||

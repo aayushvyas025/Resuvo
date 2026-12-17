@@ -9,6 +9,9 @@ import { useNavigate } from "react-router-dom";
 import ResumeBuilderForm from "../components/Form/ResumeBuilderForm";
 import DeleteResumeModal from "../components/helpers/DeleteResumeModal";
 import DashboardSkeleton from "../components/skeletons/DashboardSkeleton";
+import { useSelector } from "react-redux";
+import useResumeAPI from "../apis/resumeService";
+import toast from "react-hot-toast";
 
 function Dashboard() {
   const [allResumes, setAllResumes] = useState([]);
@@ -17,6 +20,8 @@ function Dashboard() {
   const [resumeFile, setResumeFile] = useState(null);
   const [selectResumeId, setSelectResumeId] = useState(null);
   const navigate = useNavigate();
+  const { user, token } = useSelector((state) => state.auth);
+  const { createResume } = useResumeAPI();
 
   const loadAllResumes = () => {
     setAllResumes(dummyResumeData);
@@ -36,6 +41,7 @@ function Dashboard() {
 
     if (file.type !== "application/pdf") {
       // show validation error
+      toast.error("PDF File required");
       return;
     }
 
@@ -44,10 +50,24 @@ function Dashboard() {
 
   async function handleCreateResume(e) {
     e.preventDefault();
-    setActiveModal(null);
-    if (!selectResumeId) return;
-    const resumeId = selectResumeId;
-    navigate(`builder/${resumeId}`);
+    if (!resumeTitle) {
+      toast.error("Resume Title required");
+      return;
+    }
+    try {
+      const { success, newResume, message } = await createResume(
+        token,
+        resumeTitle,
+      );
+
+      if (!success) {
+        toast.error(message);
+      }
+
+      setAllResumes([...allResumes, newResume]);
+      setResumeTitle("");
+      setActiveModal(null);
+    } catch (error) {}
   }
 
   async function handleUploadResume(e) {

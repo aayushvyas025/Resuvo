@@ -6,14 +6,14 @@ function ActionBtns() {
   return (
     <div className="flex gap-2 p-3">
       <Link
-        to="/app?state=register"
+        to="/auth?state=register"
         className="hidden md:block px-6 py-2 bg-indigo-500 hover:bg-indigo-700 active:scale-95 transition-all rounded-full text-white"
         hidden={user}
       >
         Get started
       </Link>
       <Link
-        to="/app?state=login"
+        to="/auth?state=login"
         className="hidden md:block px-6 py-2 border active:scale-95 hover:bg-slate-50 transition-all rounded-full text-slate-700 hover:text-slate-900"
         hidden={user}
       >

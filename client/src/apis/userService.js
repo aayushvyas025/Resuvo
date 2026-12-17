@@ -52,6 +52,16 @@ const useUserAPI = () => {
     }
   };
 
+  const getAllResumes = async() => {
+    try {
+      
+    } catch (error) {
+       console.error(`Error, while fetching user resumes: ${error.message}`)
+    }finally {
+
+    }
+  }
+
   return { getUserData };
 };
 

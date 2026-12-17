@@ -44,7 +44,7 @@ function HeroSection() {
 
       <div className="flex items-center" id="home">
         <Link
-          to={user ? "/app" : "/app?state=register"}
+          to={user ? "/app" : "/auth?state=register"}
           className="bg-indigo-500 hover:bg-indigo-600 text-white rounded-full px-9 h-12 m-1 ring-offset-2 ring-1 ring-indigo-400 flex items-center transition-colors"
         >
           Get started
