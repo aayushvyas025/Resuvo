@@ -1,3 +1,5 @@
+import geminiAi from "#config/gemini-ai/gemini.config";
+
 export const promptAI = async ({ prompt, content, jsonFormat = false }) => {
   if (!prompt.trim() || !content.trim()) return;
   try {

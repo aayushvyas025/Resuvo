@@ -12,6 +12,7 @@ import DashboardSkeleton from "../components/skeletons/DashboardSkeleton";
 import { useSelector } from "react-redux";
 import useResumeAPI from "../apis/resumeService";
 import toast from "react-hot-toast";
+import useAIEnhancement from "../apis/resumeEnhanceService";
 
 function Dashboard() {
   const [allResumes, setAllResumes] = useState([]);
@@ -22,7 +23,7 @@ function Dashboard() {
   const navigate = useNavigate();
   const { user, token } = useSelector((state) => state.auth);
   const { createResume } = useResumeAPI();
-
+  const { uploadEnhanceResume } = useAIEnhancement();
   const loadAllResumes = () => {
     setAllResumes(dummyResumeData);
   };
@@ -76,10 +77,31 @@ function Dashboard() {
 
   async function handleUploadResume(e) {
     e.preventDefault();
-    setActiveModal(null);
-    if (!selectResumeId) return;
-    const resumeId = selectResumeId;
-    navigate(`builder/${resumeId}`);
+    if (!resumeFile) {
+      toast.error("Resume required to upload");
+      return;
+    }
+    if (!resumeTitle) {
+      toast.error("Resume Title required");
+      return;
+    }
+
+    try {
+      const { success, message, enhanceResumeId } = await uploadEnhanceResume(
+        token,
+        resumeTitle,
+        resumeFile,
+      );
+
+      if (!success) {
+        toast.error(message);
+      }
+      setResumeTitle("");
+      setActiveModal(null);
+      navigate(`/app/builder/${enhanceResumeId}`);
+    } catch (error) {
+      console.error(`Error while uploading new resume: ${error.message}`);
+    }
   }
 
   async function handleEditResume(e) {

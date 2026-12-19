@@ -1,5 +1,5 @@
-import API from "../config/apiConfig";
 import { useState } from "react";
+import API from "../config/apiConfig";
 
 const getErrorMessage = (error) => {
   return (
@@ -43,7 +43,7 @@ const useResumeAPI = () => {
             Authorization: token,
           },
         },
-      ); 
+      );
 
       if (!data.success || !data.newResume) {
         throw new Error(data.message || "New Resume not created");
@@ -71,7 +71,7 @@ const useResumeAPI = () => {
     try {
     } catch (error) {
       const message = "";
-      setApiError((state) => ({ ...state, error:getErrorMessage(error) }));
+      setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
     } finally {
       setApiError((state) => ({
         ...state,
@@ -85,7 +85,7 @@ const useResumeAPI = () => {
     try {
     } catch (error) {
       const message = "";
-      setApiError((state) => ({ ...state, error:getErrorMessage(error)}));
+      setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
     } finally {
       setApiError((state) => ({
         ...state,
@@ -98,8 +98,8 @@ const useResumeAPI = () => {
     setApiError({ loading: true, error: null });
     try {
     } catch (error) {
-      const message = "";
-      setApiError((state) => ({ ...state, error:getErrorMessage(error)}));
+      setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
+      throw error;
     } finally {
       setApiError((state) => ({
         ...state,
