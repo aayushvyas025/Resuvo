@@ -88,7 +88,7 @@ const useUserAPI = () => {
     }
   };
 
-  return { getUserData, getAllResumes, apiError };
+  return { getUserData, getAllResumes, ...apiError };
 };
 
 export default useUserAPI;

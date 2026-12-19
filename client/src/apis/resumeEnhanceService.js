@@ -47,7 +47,7 @@ const useAIEnhancement = () => {
     }
   };
 
-  return {apiError, uploadEnhanceResume}
+  return {...apiError, uploadEnhanceResume}
 };
 
 export default useAIEnhancement 

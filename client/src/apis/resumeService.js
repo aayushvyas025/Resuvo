@@ -66,12 +66,25 @@ const useResumeAPI = () => {
     }
   };
 
-  const deleteResume = async () => {
+  const deleteResume = async (token, resumeId) => {
     setApiError({ loading: true, error: null });
     try {
+      const { data } = await API.delete(`/resume/delete/${resumeId}`, {
+        headers: {
+          Authorization: token,
+        },
+      }); 
+
+   if (!data.success) {
+      throw new Error(data.message || "Failed to delete resume");
+    }
+
+
+      return { success: data.success, message: data.message };
     } catch (error) {
-      const message = "";
-      setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
+      console.error(`Error, while deleting resume: ${error.message}`); 
+      setApiError((state) => ({ ...state, error: getErrorMessage(error) })); 
+      throw error; 
     } finally {
       setApiError((state) => ({
         ...state,
@@ -114,7 +127,7 @@ const useResumeAPI = () => {
     getResumeById,
     updateResume,
     getPublicResumeById,
-    apiError,
+    ...apiError,
   };
 };
 

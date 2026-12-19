@@ -1,4 +1,4 @@
-import { PlusIcon, UploadCloudIcon } from "lucide-react";
+import { LoaderCircleIcon, PlusIcon, UploadCloudIcon } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
 import DashboardGreeting from "../components/Dashboard/DashboardGreeting";
 import DashboardActionBtn from "../components/Dashboard/DashboardActionBtn";
@@ -23,11 +23,10 @@ function Dashboard() {
   const [selectResumeId, setSelectResumeId] = useState(null);
   const navigate = useNavigate();
   const { user, token } = useSelector((state) => state.auth);
-  const { createResume } = useResumeAPI();
-  const { uploadEnhanceResume } = useAIEnhancement();
+  const { createResume, deleteResume } = useResumeAPI();
+  const { uploadEnhanceResume, loading: enhanceLoading } = useAIEnhancement();
   const { getAllResumes } = useUserAPI();
   const handleFetchResumes = async () => {
-    // setAllResumes(dummyResumeData);
     try {
       const { success, message, resumes } = await getAllResumes(token);
       if (!success) {
@@ -122,14 +121,19 @@ function Dashboard() {
     navigate(`builder/${resumeId}`);
   }
 
-  function handleDeleteResume(resumeId) {
-    if (!resumeId) {
-      // toast
-      return;
-    }
-    setAllResumes((prev) => prev.filter((resume) => resume._id !== resumeId));
+  async function handleDeleteResume(resumeId) {
+    try {
+      const { success, message } = await deleteResume(token, resumeId);
 
-    handleCloseModal();
+      if (!success) {
+        toast.error(message);
+      }
+      toast.success(message);
+      setAllResumes((prev) => prev.filter((resume) => resume._id !== resumeId));
+      handleCloseModal();
+    } catch (error) {
+      console.error(`Error, while deleting resume: ${error.message}`);
+    }
   }
 
   useEffect(() => {
@@ -192,7 +196,9 @@ function Dashboard() {
               activeModal === "create"
                 ? "Create"
                 : activeModal === "upload"
-                  ? "Upload"
+                  ? enhanceLoading
+                    ? "Uploading..."
+                    : "Upload"
                   : "Edit"
             }
             resumeTitle={resumeTitle}
