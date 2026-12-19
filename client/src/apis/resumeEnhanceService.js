@@ -43,6 +43,7 @@ const useAIEnhancement = () => {
     } catch (error) {
       console.error(`Error, while uploading resume: ${error.message}`);
       setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
+      throw error; 
     }
   };
 

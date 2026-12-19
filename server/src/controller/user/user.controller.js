@@ -46,8 +46,8 @@ export const getUserById = async (req, res, next) => {
  */
 
 export const getUserResumes = async (req, res, next) => {
-  const userId = req.userId;
   if (!validateRequestUser(req, res)) return;
+  const userId = req.userId;
 
   try {
     const resumes = await Resume.find({ userId });

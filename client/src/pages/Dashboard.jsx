@@ -13,6 +13,7 @@ import { useSelector } from "react-redux";
 import useResumeAPI from "../apis/resumeService";
 import toast from "react-hot-toast";
 import useAIEnhancement from "../apis/resumeEnhanceService";
+import useUserAPI from "../apis/userService";
 
 function Dashboard() {
   const [allResumes, setAllResumes] = useState([]);
@@ -24,8 +25,18 @@ function Dashboard() {
   const { user, token } = useSelector((state) => state.auth);
   const { createResume } = useResumeAPI();
   const { uploadEnhanceResume } = useAIEnhancement();
-  const loadAllResumes = () => {
-    setAllResumes(dummyResumeData);
+  const { getAllResumes } = useUserAPI();
+  const handleFetchResumes = async () => {
+    // setAllResumes(dummyResumeData);
+    try {
+      const { success, message, resumes } = await getAllResumes(token);
+      if (!success) {
+        toast.error(message);
+      }
+      setAllResumes(resumes);
+    } catch (error) {
+      console.error(`Error, while fetching resumes: ${error.message}`);
+    }
   };
 
   const handleCloseModal = () => {
@@ -67,8 +78,7 @@ function Dashboard() {
       }
 
       setAllResumes([...allResumes, newResume]);
-      setResumeTitle("");
-      setActiveModal(null);
+      handleCloseModal();
       navigate(`/app/builder/${newResume._id}`);
     } catch (error) {
       console.error(`Error while creating resume: ${error.message}`);
@@ -95,9 +105,9 @@ function Dashboard() {
 
       if (!success) {
         toast.error(message);
+        return;
       }
-      setResumeTitle("");
-      setActiveModal(null);
+      handleCloseModal();
       navigate(`/app/builder/${enhanceResumeId}`);
     } catch (error) {
       console.error(`Error while uploading new resume: ${error.message}`);
@@ -123,7 +133,7 @@ function Dashboard() {
   }
 
   useEffect(() => {
-    loadAllResumes();
+    handleFetchResumes();
   }, []);
 
   return (
