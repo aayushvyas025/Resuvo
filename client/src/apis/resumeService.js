@@ -73,18 +73,17 @@ const useResumeAPI = () => {
         headers: {
           Authorization: token,
         },
-      }); 
+      });
 
-   if (!data.success) {
-      throw new Error(data.message || "Failed to delete resume");
-    }
-
+      if (!data.success) {
+        throw new Error(data.message || "Failed to delete resume");
+      }
 
       return { success: data.success, message: data.message };
     } catch (error) {
-      console.error(`Error, while deleting resume: ${error.message}`); 
-      setApiError((state) => ({ ...state, error: getErrorMessage(error) })); 
-      throw error; 
+      console.error(`Error, while deleting resume: ${error.message}`);
+      setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
+      throw error;
     } finally {
       setApiError((state) => ({
         ...state,
@@ -107,10 +106,16 @@ const useResumeAPI = () => {
     }
   };
 
-  const updateResume = async () => {
+  const updateResume = async (token, resumeData = {}) => {
     setApiError({ loading: true, error: null });
     try {
+      const { data } = await API.put(`/resume/update`, resumeData, {
+        headers: {
+          Authorization: token,
+        },
+      });
     } catch (error) {
+      console.error(`Error, while updating resume: ${error.message}`);
       setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
       throw error;
     } finally {
