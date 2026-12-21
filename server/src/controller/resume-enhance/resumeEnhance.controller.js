@@ -98,9 +98,7 @@ export const enhanceUploadResume = async (req, res, next) => {
   if (!validateRequestUser(req, res)) return;
   const userId = req.userId;
   const { resumeText, title } = req.body;
-  // console.log("RESUME TEXT", resumeText);
-  // console.log("TITLE", title);
-
+  
   if (!resumeText.trim()) {
     return res
       .status(400)
@@ -114,14 +112,10 @@ export const enhanceUploadResume = async (req, res, next) => {
       jsonFormat: true,
     });
 
-    console.log("AI RAW RESPONSE:", response);
-    console.log("AI RESPONSE TYPE:", typeof response);
-
     const extractedResumeData =  typeof response === "string"
     ? JSON.parse(response)
     : response;
 
-    console.log("EXTRACTED RESUME DATA:", extractedResumeData);
     const newResume = await Resume.create({
       userId,
       title,
