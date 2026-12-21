@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { dummyResumeData, resumeSections } from "../constant/content";
 import DashboardNavigation from "../components/helpers/DashboardNavigation";
 import ProgressBar from "../components/ResumeBuilder/ProgressBar";
@@ -26,7 +27,8 @@ function ResumeBuilder() {
     public: false,
   });
   const [activeSectionIdx, setActiveSectionIdx] = useState(0);
-  const [removeBackground, setRemoveBackground] = useState(false);
+  const [removeBackground, setRemoveBackground] = useState(false); 
+  const {token} = useSelector((state) => state.auth); 
 
   const activeSection = resumeSections[activeSectionIdx];
 

@@ -22,7 +22,7 @@ function Dashboard() {
   const [resumeFile, setResumeFile] = useState(null);
   const [selectResumeId, setSelectResumeId] = useState(null);
   const navigate = useNavigate();
-  const { user, token } = useSelector((state) => state.auth);
+  const { token } = useSelector((state) => state.auth);
   const { createResume, deleteResume, updateResume } = useResumeAPI();
   const { uploadEnhanceResume, loading: enhanceLoading } = useAIEnhancement();
   const { getAllResumes } = useUserAPI();
@@ -232,6 +232,7 @@ function Dashboard() {
             isUploadMode={activeModal === "upload"}
             resumeFile={resumeFile}
             onFileChange={handleFileChange}
+            disabled={enhanceLoading}
           />
         )}
         {activeModal === "delete" && (

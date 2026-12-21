@@ -11,6 +11,7 @@ function ResumeBuilderForm({
   isUploadMode,
   onFileChange,
   resumeFile,
+  disabled
 }) {
   return (
     <form
@@ -35,7 +36,7 @@ function ResumeBuilderForm({
         {isUploadMode && (
           <ResumeUploadInput name={resumeFile?.name} onChange={onFileChange} />
         )}
-        <button className="text-center w-full text-white bg-indigo-400 p-2 rounded-md hover:bg-indigo-600">
+        <button className="text-center w-full text-white bg-indigo-400 p-2 rounded-md hover:bg-indigo-600" disabled={disabled}>
           {submitLabel}
         </button>
         <button

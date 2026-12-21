@@ -15,11 +15,27 @@ const useResumeAPI = () => {
     error: null,
   });
 
-  const getResumeById = async () => {
+  const getResumeById = async (token, resumeId) => {
     setApiError({ loading: true, error: null });
     try {
+      const { data } = await API.get(`/resume/${resumeId}`, {
+        headers: {
+          Authorization: token,
+        },
+      });
+
+      if (!data.resume) {
+        throw new Error(data.message || "Failed to get resume");
+      }
+
+      return {
+        success: data.success,
+        message: data.message,
+        resume: data.resume,
+      };
     } catch (error) {
       setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
+      throw error;
     } finally {
       setApiError((state) => ({
         ...state,
