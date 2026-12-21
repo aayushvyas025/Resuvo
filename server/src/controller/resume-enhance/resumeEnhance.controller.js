@@ -117,7 +117,10 @@ export const enhanceUploadResume = async (req, res, next) => {
     console.log("AI RAW RESPONSE:", response);
     console.log("AI RESPONSE TYPE:", typeof response);
 
-    const extractedResumeData = JSON.parse(response);
+    const extractedResumeData =  typeof response === "string"
+    ? JSON.parse(response)
+    : response;
+
     console.log("EXTRACTED RESUME DATA:", extractedResumeData);
     const newResume = await Resume.create({
       userId,

@@ -114,6 +114,15 @@ const useResumeAPI = () => {
           Authorization: token,
         },
       });
+      if (!data.updatedResume) {
+        throw new Error(data.message || "Failed to update resume");
+      }
+
+      return {
+        success: data.success,
+        message: data.message,
+        updatedResume: data.updatedResume,
+      };
     } catch (error) {
       console.error(`Error, while updating resume: ${error.message}`);
       setApiError((state) => ({ ...state, error: getErrorMessage(error) }));

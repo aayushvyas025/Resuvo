@@ -11,7 +11,13 @@ export const promptAI = async ({ prompt, content, jsonFormat = false }) => {
       ],
       response_format: jsonFormat ? { type: "json_object" } : { type: "text" },
     });
-    return response?.choices?.[0]?.message ?? null;
+    const message = response?.choices?.[0]?.message;
+
+    if (!message.content) {
+      throw new Error("AI returned an empty response");
+    }
+
+    return message.content;
   } catch (error) {
     console.error(`Error, while prompting gemini: ${error.message}`);
     throw error;

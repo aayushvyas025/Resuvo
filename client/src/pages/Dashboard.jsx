@@ -23,7 +23,7 @@ function Dashboard() {
   const [selectResumeId, setSelectResumeId] = useState(null);
   const navigate = useNavigate();
   const { user, token } = useSelector((state) => state.auth);
-  const { createResume, deleteResume } = useResumeAPI();
+  const { createResume, deleteResume, updateResume } = useResumeAPI();
   const { uploadEnhanceResume, loading: enhanceLoading } = useAIEnhancement();
   const { getAllResumes } = useUserAPI();
   const handleFetchResumes = async () => {
@@ -115,10 +115,17 @@ function Dashboard() {
 
   async function handleEditResume(e) {
     e.preventDefault();
-    if (!selectResumeId) return;
-    const resumeId = selectResumeId;
-    handleCloseModal();
-    navigate(`builder/${resumeId}`);
+    try {
+      const { success, message, updatedResume } = await updateResume(token, {
+        title: resumeTitle,
+      });
+
+      if (!success) {
+        toast.error(message);
+      }
+    } catch (error) {
+      console.error(`Error, while updating resume: ${resume.error}`);
+    }
   }
 
   async function handleDeleteResume(resumeId) {
