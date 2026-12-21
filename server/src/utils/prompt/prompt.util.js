@@ -1,10 +1,17 @@
-import geminiAi from "#config/gemini-ai/gemini.config";
+import geminiAi from "#config/groq-ai/groq.config";
 
 export const promptAI = async ({ prompt, content, jsonFormat = false }) => {
-  if (!prompt.trim() || !content.trim()) return;
+  if (
+    typeof prompt !== "string" ||
+    typeof content !== "string" ||
+    !prompt.trim() ||
+    !content.trim()
+  ) {
+    throw new Error("Prompt and content are required");
+  }
   try {
     const response = await geminiAi.chat.completions.create({
-      model: process.env.GEMINI_MODEL,
+      model: process.env.GROQ_MODEL,
       messages: [
         { role: "system", content: prompt },
         { role: "user", content: content },
@@ -16,10 +23,14 @@ export const promptAI = async ({ prompt, content, jsonFormat = false }) => {
     if (!message.content) {
       throw new Error("AI returned an empty response");
     }
-
+  
     return message.content;
   } catch (error) {
-    console.error(`Error, while prompting gemini: ${error.message}`);
+    console.error("Error while prompting Groq:", {
+      message: error.message,
+      status: error.status,
+      code: error.code,
+    });
     throw error;
   }
 };
