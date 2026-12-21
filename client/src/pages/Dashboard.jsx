@@ -1,9 +1,9 @@
-import { LoaderCircleIcon, PlusIcon, UploadCloudIcon } from "lucide-react";
+import { PlusIcon, UploadCloudIcon } from "lucide-react";
 import { Suspense, useEffect, useState } from "react";
 import DashboardGreeting from "../components/Dashboard/DashboardGreeting";
 import DashboardActionBtn from "../components/Dashboard/DashboardActionBtn";
 import HorizontalRule from "../components/helpers/HorizontalRule";
-import { dummyResumeData, resumesThemeColor } from "../constant/content";
+import { resumesThemeColor } from "../constant/content";
 import UsersResumeChip from "../components/helpers/UsersResumeChip";
 import { useNavigate } from "react-router-dom";
 import ResumeBuilderForm from "../components/Form/ResumeBuilderForm";
@@ -117,14 +117,25 @@ function Dashboard() {
     e.preventDefault();
     try {
       const { success, message, updatedResume } = await updateResume(token, {
-        title: resumeTitle,
+        id: selectResumeId,
+        resumeData: JSON.stringify({
+          title: resumeTitle,
+        }),
       });
 
       if (!success) {
         toast.error(message);
       }
+      setAllResumes(
+        allResumes.map((resume) =>
+          resume._id === selectResumeId ? { ...resume, resumeTitle } : resume,
+        ),
+      );
+
+      handleCloseModal();
+      navigate(`/app/builder/${updatedResume._id}`);
     } catch (error) {
-      console.error(`Error, while updating resume: ${resume.error}`);
+      console.error(`Error, while updating resume: ${error.message}`);
     }
   }
 
