@@ -11,9 +11,9 @@ import { validateRequestUser } from "#validations/auth/auth.validation";
  * @returns
  */
 export const createResume = async (req, res, next) => {
+  if (!validateRequestUser(req, res)) return;
   const userId = req.userId;
   const { title } = req.body;
-  if (!validateRequestUser(req, res)) return;
 
   if (typeof title !== "string" || !title.trim()) {
     return res

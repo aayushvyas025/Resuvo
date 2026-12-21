@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { dummyResumeData, resumeSections } from "../constant/content";
+import { resumeSections } from "../constant/content";
 import DashboardNavigation from "../components/helpers/DashboardNavigation";
 import ProgressBar from "../components/ResumeBuilder/ProgressBar";
 import SectionNavigation from "../components/ResumeBuilder/SectionNavigation";
@@ -11,6 +11,8 @@ import ResumeShareButton from "../components/helpers/ResumeShareButton";
 import ResumePublicButton from "../components/helpers/ResumePublicButton";
 import ResumeDownloadButton from "../components/helpers/ResumeDownloadButton";
 import ResumeBuilderSkeleton from "../components/skeletons/ResumeBuilderSkeleton";
+import useResumeAPI from "../apis/resumeService";
+import toast from "react-hot-toast";
 
 function ResumeBuilder() {
   const [resumeData, setResumeData] = useState({
@@ -27,18 +29,24 @@ function ResumeBuilder() {
     public: false,
   });
   const [activeSectionIdx, setActiveSectionIdx] = useState(0);
-  const [removeBackground, setRemoveBackground] = useState(false); 
-  const {token} = useSelector((state) => state.auth); 
-
+  const [removeBackground, setRemoveBackground] = useState(false);
+  const { token } = useSelector((state) => state.auth);
+  const { getResumeById } = useResumeAPI();
   const activeSection = resumeSections[activeSectionIdx];
 
   const { id } = useParams();
 
   async function handleLoadExistResume() {
-    const resume = dummyResumeData.find((resume) => resume._id === id);
-    if (!resume) return;
-    setResumeData(resume);
-    document.title = resume.title;
+    try {
+      const { success, message, resume } = await getResumeById(token, id);
+      if (!success) {
+        toast.error(message);
+      }
+      setResumeData(resume);
+      document.title = resume.title;
+    } catch (error) {
+      console.error(`Error while fetching resume: ${error.message}`);
+    }
   }
 
   async function changeResumeVisibility() {
