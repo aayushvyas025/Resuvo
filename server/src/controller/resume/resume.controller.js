@@ -131,10 +131,10 @@ export const updateResume = async (req, res, next) => {
   const userId = req.userId;
   const { id, resumeData, removeBackground } = req.body;
   const image = req.file;
-
   try {
     const jsonFormatResumeData = JSON.parse(resumeData);
     if (image) {
+      const shouldRemoveBackground = removeBackground === true;
       const imageBufferData = fs.createReadStream(image.path);
       const response = await imageUploader.files.upload({
         file: imageBufferData,
@@ -143,10 +143,9 @@ export const updateResume = async (req, res, next) => {
         transformation: {
           pre:
             "w-300,h-300,fo-face,z-0.75" +
-            (removeBackground ? ",e-bgremove" : ""),
+            (shouldRemoveBackground ? ",e-bgremove" : ""),
         },
       });
-
       jsonFormatResumeData.personal_info.image = response.url;
     }
 
@@ -170,5 +169,13 @@ export const updateResume = async (req, res, next) => {
   } catch (error) {
     console.error(`Error, while update resume: ${error.message}`);
     next(error);
+  } finally {
+    if (image?.path) {
+      try {
+        await fs.promises.unlink(image.path);
+      } catch (cleanupError) {
+        console.error("Temporary image cleanup failed:", cleanupError.message);
+      }
+    }
   }
 };

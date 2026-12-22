@@ -7,6 +7,7 @@ import SkillsSectionForm from "../Form/SkillsSectionForm";
 import UserExperienceForm from "../Form/UserExperienceForm";
 import { useSelector } from "react-redux";
 import useResumeAPI from "../../apis/resumeService";
+import toast from "react-hot-toast";
 
 function ResumeSections({
   section,
@@ -22,16 +23,29 @@ function ResumeSections({
   const createFormData = (resumeId, resumeData) => {
     const updatedResumeData = structuredClone(resumeData);
     // remove image from updatedResume Data
-    if (typeof updatedResumeData.personal_info.image === "object") {
+    // if (typeof updatedResumeData.personal_info.image === "object") {
+    //   delete updatedResumeData.personal_info.image;
+    // }
+
+    const image = updatedResumeData.personal_info.image;
+
+    // Remove File object before JSON serialization
+    if (image instanceof File) {
       delete updatedResumeData.personal_info.image;
     }
 
     const formData = new FormData();
     formData.append("id", resumeId);
     formData.append("resumeData", JSON.stringify(updatedResumeData));
-    removeBackground && formData.append("removeBackground", "yes");
-    typeof resumeData.personal_info.image === "object" &&
-      formData.append("image", resumeData.personal_info.image);
+    // removeBackground && formData.append("removeBackground", "yes");
+    // typeof resumeData.personal_info.image === "object" &&
+    //   formData.append("image", resumeData.personal_info.image);
+    formData.append("removeBackground", String(removeBackground));
+
+    // Upload only newly selected image
+    if (image instanceof File) {
+      formData.append("image", image);
+    }
 
     return formData;
   };
