@@ -108,11 +108,12 @@ const useResumeAPI = () => {
     }
   };
 
-  const getPublicResumeById = async () => {
+  const getPublicResumeById = async (token, resumeData) => {
     setApiError({ loading: true, error: null });
     try {
+
     } catch (error) {
-      const message = "";
+      console.error(`Error, while get public resume flag: ${error.message}`);
       setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
     } finally {
       setApiError((state) => ({

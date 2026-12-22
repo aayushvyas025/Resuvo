@@ -16,7 +16,6 @@ import toast from "react-hot-toast";
 
 function ResumeBuilder() {
   const [resumeData, setResumeData] = useState({
-    _id: "",
     title: "",
     personal_info: {},
     professional_summary: "",
@@ -31,7 +30,7 @@ function ResumeBuilder() {
   const [activeSectionIdx, setActiveSectionIdx] = useState(0);
   const [removeBackground, setRemoveBackground] = useState(false);
   const { token } = useSelector((state) => state.auth);
-  const { getResumeById } = useResumeAPI();
+  const { getResumeById, updateResume } = useResumeAPI();
   const activeSection = resumeSections[activeSectionIdx];
 
   const { id } = useParams();
@@ -50,7 +49,28 @@ function ResumeBuilder() {
   }
 
   async function changeResumeVisibility() {
-    setResumeData({ ...resumeData, public: !resumeData.public });
+    try {
+      const formData = new FormData();
+      formData.append("id", id);
+      formData.append(
+        "resumeData",
+        JSON.stringify({ public: !resumeData.public }),
+      );
+      const { success, message, updatedResume } = await updateResume(
+        token,
+        formData,
+      );
+      if (!success) {
+        toast.error(message);
+      }
+
+      setResumeData({ ...resumeData, public: !resumeData.public });
+      toast.success(
+        !updatedResume.public ? "Resume is Private" : "Resume is Public",
+      );
+    } catch (error) {
+      console.error(`Error while updating resume visibility: ${error.message}`);
+    }
   }
 
   function handleShare() {
