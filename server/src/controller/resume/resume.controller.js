@@ -132,9 +132,13 @@ export const updateResume = async (req, res, next) => {
   const { id, resumeData, removeBackground } = req.body;
   const image = req.file;
   try {
-    const jsonFormatResumeData = JSON.parse(resumeData);
+    const jsonFormatResumeData =
+      typeof resumeData === "string"
+        ? JSON.parse(resumeData)
+        : structuredClone(resumeData);
+
     if (image) {
-      const shouldRemoveBackground = removeBackground === true;
+      const shouldRemoveBackground = removeBackground === "true";
       const imageBufferData = fs.createReadStream(image.path);
       const response = await imageUploader.files.upload({
         file: imageBufferData,
@@ -149,11 +153,14 @@ export const updateResume = async (req, res, next) => {
       jsonFormatResumeData.personal_info.image = response.url;
     }
 
-    const updatedResume = await Resume.findOneAndUpdate(
-      { userId, _id: id },
-      jsonFormatResumeData,
-      { new: true },
-    );
+ const updatedResume = await Resume.findOneAndUpdate(
+  { userId, _id: id },
+  { $set: jsonFormatResumeData },
+  {
+    new: true,
+    runValidators: true,
+  },
+);
 
     if (!updatedResume) {
       return res
