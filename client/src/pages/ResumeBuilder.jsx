@@ -84,6 +84,7 @@ function ResumeBuilder() {
     }
   }
 
+
   function downloadResume() {
     window.print();
   }

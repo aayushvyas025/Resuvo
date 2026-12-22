@@ -1,9 +1,12 @@
+import { useParams } from "react-router-dom";
 import EducationForm from "../Form/EducationForm";
 import PersonalInfoForm from "../Form/PersonalInfoForm";
 import ProfessionalSummaryForm from "../Form/ProfessionalSummaryForm";
 import ProjectSectionForm from "../Form/ProjectSectionForm";
 import SkillsSectionForm from "../Form/SkillsSectionForm";
 import UserExperienceForm from "../Form/UserExperienceForm";
+import { useSelector } from "react-redux";
+import useResumeAPI from "../../apis/resumeService";
 
 function ResumeSections({
   section,
@@ -12,6 +15,44 @@ function ResumeSections({
   removeBackground,
   handleRemoveBackground,
 }) {
+  const { token } = useSelector((state) => state.auth);
+  const { id } = useParams();
+  const { updateResume } = useResumeAPI();
+
+  const createFormData = (resumeId, resumeData) => {
+    const updatedResumeData = structuredClone(resumeData);
+    // remove image from updatedResume Data
+    if (typeof updatedResumeData.personal_info.image === "object") {
+      delete updatedResumeData.personal_info.image;
+    }
+
+    const formData = new FormData();
+    formData.append("id", resumeId);
+    formData.append("resumeData", JSON.stringify(updatedResumeData));
+    removeBackground && formData.append("removeBackground", "yes");
+    typeof resumeData.personal_info.image === "object" &&
+      formData.append("image", resumeData.personal_info.image);
+
+    return formData;
+  };
+
+  const handleSaveResumeData = async () => {
+    try {
+      const resumeData = createFormData(id, data);
+      const { success, message, updatedResume } = await updateResume(
+        token,
+        resumeData,
+      );
+      if (!success) {
+        toast.error(message);
+      }
+      handleChangeResumeData(updatedResume);
+      toast.success("Changes saved Successfully");
+    } catch (error) {
+      console.error(`Error, while updating resume field: ${error.message}`);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {section.id === "personal" && (
@@ -70,7 +111,10 @@ function ResumeSections({
           }
         />
       )}
-      <button className="bg-gradient-to-br from-indigo-100 to-indigo-200 ring-indigo-300 text-indigo-600 ring hover:ring-indigo-400 transition-all rounded-md px-6 py-2 mt-6 text-sm">
+      <button
+        className="bg-gradient-to-br from-indigo-100 to-indigo-200 ring-indigo-300 text-indigo-600 ring hover:ring-indigo-400 transition-all rounded-md px-6 py-2 mt-6 text-sm"
+        onClick={handleSaveResumeData}
+      >
         Save Changes
       </button>
     </div>
