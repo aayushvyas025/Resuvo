@@ -137,21 +137,36 @@ export const updateResume = async (req, res, next) => {
         ? JSON.parse(resumeData)
         : structuredClone(resumeData);
 
-    if (image) {
-      const shouldRemoveBackground = removeBackground === "true";
-      const imageBufferData = fs.createReadStream(image.path);
-      const response = await imageUploader.files.upload({
-        file: imageBufferData,
-        fileName: "resume.png",
-        folder: "user-resumes",
-        transformation: {
-          pre:
-            "w-300,h-300,fo-face,z-0.75" +
-            (shouldRemoveBackground ? ",e-bgremove" : ""),
-        },
-      });
-      jsonFormatResumeData.personal_info.image = response.url;
-    }
+if (image) {
+  const imageBufferData = fs.createReadStream(image.path);
+
+  const response = await imageUploader.files.upload({
+    file: imageBufferData,
+    fileName: "resume.png",
+    folder: "user-resumes",
+  });
+
+  if (!response.url) {
+    throw new Error("ImageKit did not return an image URL");
+  }
+
+  const imageUrl = new URL(response.url);
+
+  if (removeBackground === "true") {
+    imageUrl.searchParams.set(
+      "tr",
+      "w-300,h-300,fo-face,z-0.75,e-bgremove"
+    );
+  } else {
+    imageUrl.searchParams.set(
+      "tr",
+      "w-300,h-300,fo-face,z-0.75"
+    );
+  }
+
+  jsonFormatResumeData.personal_info.image = imageUrl.toString();
+}
+
 
  const updatedResume = await Resume.findOneAndUpdate(
   { userId, _id: id },
