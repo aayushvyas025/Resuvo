@@ -7,7 +7,7 @@ import toast from "react-hot-toast";
 
 function ProfessionalSummaryForm({ data, onChange, handleChangeResumeData }) {
   const { token } = useSelector((state) => state.auth);
-  const { enhanceResumeProfSum } = useAIEnhancement();
+  const { enhanceResumeProfSum, loading } = useAIEnhancement();
   const handlePrompt = async () => {
     try {
       const prompt = `enhance my professional summary ${data}`
@@ -33,6 +33,7 @@ function ProfessionalSummaryForm({ data, onChange, handleChangeResumeData }) {
         icon={Sparkles}
         onClick={handlePrompt}
         btn={"AI Enhance"}
+        disabled={loading}
       />
       <ResumeTextArea
         value={data || ""}
