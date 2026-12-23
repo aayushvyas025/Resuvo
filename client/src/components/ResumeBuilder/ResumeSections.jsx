@@ -79,8 +79,9 @@ function ResumeSections({
             handleChangeResumeData((prev) => ({
               ...prev,
               professional_summary: data,
-            }))
+            })) 
           }
+          handleChangeResumeData={handleChangeResumeData}
         />
       )}
 

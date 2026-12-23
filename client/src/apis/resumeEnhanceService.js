@@ -43,11 +43,42 @@ const useAIEnhancement = () => {
     } catch (error) {
       console.error(`Error, while uploading resume: ${error.message}`);
       setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
-      throw error; 
+      throw error;
     }
   };
 
-  return {...apiError, uploadEnhanceResume}
+  const enhanceResumeProfSum = async (token, content) => {
+    if (!content) {
+      throw new Error("Professional summary required");
+    }
+    setApiError({ loading: true, error: null });
+    try {
+      const { data } = await API.post(
+        "enhance/resume/professional-summary",
+        { userContent:content },
+        {
+          headers: {
+            Authorization: token,
+          },
+        },
+      );
+      return {
+        success: data.success,
+        message: data.message,
+        enhanceProfessionalSummary: data.enhanceProfessionalSummary,
+      };
+    } catch (error) {
+      console.error(
+        `Error while enhance professional summary with AI: ${error.message}`,
+      );
+      setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
+      throw error;
+    } finally {
+      setApiError((state) => ({ ...state, loading: false }));
+    }
+  };
+
+  return { ...apiError, uploadEnhanceResume, enhanceResumeProfSum };
 };
 
-export default useAIEnhancement 
+export default useAIEnhancement;

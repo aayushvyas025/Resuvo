@@ -12,10 +12,10 @@ import { validateRequestUser } from "#validations/auth/auth.validation";
  */
 export const enhanceProfessionalSummary = async (req, res, next) => {
   if (!validateRequestUser(req, res)) return;
-  const { userContent } = request.body;
+  const { userContent } = req.body;
 
   if (!userContent) {
-    return response.status(400).json({
+    return res.status(400).json({
       success: false,
       message: "Resume professional summary required",
     });
@@ -33,7 +33,7 @@ export const enhanceProfessionalSummary = async (req, res, next) => {
         message: "Unable to generate enhanced professional summary",
       });
     }
-    return response.status(201).json({
+    return res.status(201).json({
       success: true,
       message: "Enhance professional summary generated successfully",
       enhanceProfessionalSummary,

@@ -1,14 +1,37 @@
 import { Sparkles } from "lucide-react";
 import ResumeTextArea from "../helpers/ResumeTextArea";
 import FormSectionHeader from "../helpers/FormSectionHeader";
+import { useSelector } from "react-redux";
+import useAIEnhancement from "../../apis/resumeEnhanceService";
+import toast from "react-hot-toast";
 
-function ProfessionalSummaryForm({ data, onChange }) {
+function ProfessionalSummaryForm({ data, onChange, handleChangeResumeData }) {
+  const { token } = useSelector((state) => state.auth);
+  const { enhanceResumeProfSum } = useAIEnhancement();
+  const handlePrompt = async () => {
+    try {
+      const prompt = `enhance my professional summary ${data}`
+      const { success, message, enhanceProfessionalSummary } =
+        await enhanceResumeProfSum(token, prompt);
+      if (!success) {
+        toast.error(message);
+      }
+      toast.success(message);
+      handleChangeResumeData((prev) => ({...prev, professional_summary:enhanceProfessionalSummary}))
+    } catch (error) {
+      console.error(
+        `Error while generating professional summary: ${error.message}`,
+      );
+    }
+  };
+
   return (
     <div className="space-y-4">
       <FormSectionHeader
         title={"Professional Summary"}
         subtitle={"Add summary for your resume here"}
         icon={Sparkles}
+        onClick={handlePrompt}
         btn={"AI Enhance"}
       />
       <ResumeTextArea
