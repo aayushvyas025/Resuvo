@@ -1,4 +1,4 @@
-import geminiAi from "#config/groq-ai/groq.config";
+import groqAi from "#config/groq-ai/groq.config";
 
 export const promptAI = async ({ prompt, content, jsonFormat = false }) => {
   if (
@@ -10,7 +10,7 @@ export const promptAI = async ({ prompt, content, jsonFormat = false }) => {
     throw new Error("Prompt and content are required");
   }
   try {
-    const response = await geminiAi.chat.completions.create({
+    const response = await groqAi.chat.completions.create({
       model: process.env.GROQ_MODEL,
       messages: [
         { role: "system", content: prompt },
