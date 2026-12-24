@@ -1,4 +1,4 @@
-import { Briefcase, Sparkles, Trash2, Plus } from "lucide-react";
+import { Briefcase, Sparkles, Trash2, Plus, Loader2 } from "lucide-react";
 import FormSectionHeader from "../helpers/FormSectionHeader";
 import ResumeFormTemplate from "../helpers/ResumeFormTemplate";
 import useAIEnhancement from "../../apis/resumeEnhanceService";
@@ -9,7 +9,7 @@ import { useState } from "react";
 function UserExperienceForm({ data, onChange }) {
   const { token } = useSelector((state) => state.auth);
   const { loading, enhanceResumeJobDes } = useAIEnhancement();
- 
+
   function addExperience() {
     const newExperience = {
       company: "",
@@ -34,20 +34,20 @@ function UserExperienceForm({ data, onChange }) {
     onChange(updated);
   }
 
-const handlePrompt = async (idx) => {
-  const experience = data[idx];
+  const handlePrompt = async (idx) => {
+    const experience = data[idx];
 
-  if (!experience.description?.trim()) {
-    toast.error("Please enter a job description first.");
-    return;
-  }
+    if (!experience.description?.trim()) {
+      toast.error("Please enter a job description first.");
+      return;
+    }
 
-  if (!experience.position?.trim() || !experience.company?.trim()) {
-    toast.error("Please provide company name and job title.");
-    return;
-  }
+    if (!experience.position?.trim() || !experience.company?.trim()) {
+      toast.error("Please provide company name and job title.");
+      return;
+    }
 
-  const prompt = `
+    const prompt = `
     Enhance the following job description for a professional resume.
 
     Company: ${experience.company}
@@ -63,26 +63,22 @@ const handlePrompt = async (idx) => {
     - Return only the enhanced job description.
   `;
 
-  try {
-    const {
-      success,
-      message,
-      enhanceJobDescription,
-    } = await enhanceResumeJobDes(token, prompt);
+    try {
+      const { success, message, enhanceJobDescription } =
+        await enhanceResumeJobDes(token, prompt);
 
-    if (!success || !enhanceJobDescription) {
-      toast.error(message || "Failed to enhance job description.");
-      return;
+      if (!success || !enhanceJobDescription) {
+        toast.error(message || "Failed to enhance job description.");
+        return;
+      }
+
+      updateExperience(idx, "description", enhanceJobDescription);
+
+      toast.success("Job description enhanced successfully!");
+    } catch (error) {
+      console.error("Error while generating job description:", error);
     }
-
-    updateExperience(idx, "description", enhanceJobDescription);
-
-    toast.success("Job description enhanced successfully!");
-
-  } catch (error) {
-    console.error("Error while generating job description:", error);
-  }
-};
+  };
 
   return (
     <div className="space-y-6">
@@ -182,7 +178,11 @@ const handlePrompt = async (idx) => {
                     className="inline-flex items-center gap-2 px-3 py-1 text-sm bg-indigo-100 text-indigo-700 rounded hover:bg-indigo-200 transition-colors disabled:opacity-50"
                     disabled={loading}
                   >
-                    <Sparkles className="h-3 w-3" />
+                    {loading ? (
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                    ) : (
+                      <Sparkles className="h-3 w-3" />
+                    )}
                     Enhance with AI
                   </button>
                 </div>
