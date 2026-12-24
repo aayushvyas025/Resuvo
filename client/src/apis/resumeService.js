@@ -108,13 +108,27 @@ const useResumeAPI = () => {
     }
   };
 
-  const getPublicResumeById = async (token, resumeData) => {
+  const getPublicResumeById = async (token, resumeId) => {
     setApiError({ loading: true, error: null });
     try {
+      const { data } = await API.get(`/resume/public/${resumeId}`, {
+        headers: {
+          Authorization: token,
+        },
+      });
+      if (!data.success || !data.resume) {
+        throw new Error(data.message || "Failed to get resume");
+      }
 
+      return {
+        success: data.success,
+        message: data.message,
+        resume: data.resume,
+      };
     } catch (error) {
       console.error(`Error, while get public resume flag: ${error.message}`);
       setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
+      throw error;
     } finally {
       setApiError((state) => ({
         ...state,

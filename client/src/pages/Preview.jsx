@@ -8,12 +8,10 @@ import PreviewSkeleton from "../components/skeletons/PreviewSkeleton";
 
 function Preview() {
   const [resume, setResume] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
   const { id } = useParams();
 
   async function renderResume() {
-    setResume(dummyResumeData.find((resume) => resume._id === id || null));
-    setIsLoading(false);
+    
   }
 
   useEffect(() => {
