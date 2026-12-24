@@ -81,11 +81,12 @@ export const testimonials = [
   {
     id: 1,
     user: "Nayan Rajora",
-    image:"https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200",
+    image:
+      "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200",
     date: "10 March 2026",
-    icon: Array.from({ length: 5 }).fill(
-      <Star className="size-4 text-indigo-700" />,
-    ),
+    icon: Array.from({ length: 5 }, (_, index) => (
+      <Star key={index} className="size-4 text-indigo-700" />
+    )),
     review: `"Creating my first professional resume felt overwhelming, but Resuvo made the entire process simple. The AI suggestions helped me present my skills and projects much better."`,
   },
   {
@@ -94,9 +95,9 @@ export const testimonials = [
     image:
       "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200",
     date: "25 Oct 2026",
-    icon: Array.from({ length: 5 }).fill(
-      <Star className="size-4 text-indigo-700" />,
-    ),
+    icon: Array.from({ length: 5 }, (_, index) => (
+      <Star key={index} className="size-4 text-indigo-700" />
+    )),
     review: `"I really like how easy it is to customize my resume with Resuvo. The templates look clean and professional, and the live preview makes editing so much easier."`,
   },
   {
@@ -105,9 +106,9 @@ export const testimonials = [
     image:
       "https://plus.unsplash.com/premium_photo-1671656349322-41de944d259b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     date: "10 Nov 2026",
-    icon: Array.from({ length: 5 }).fill(
-      <Star className="size-4 text-indigo-700" />,
-    ),
+    icon: Array.from({ length: 5 }, (_, index) => (
+      <Star key={index} className="size-4 text-indigo-700" />
+    )),
     review: `"Resuvo saves me so much time when updating my resume. From AI-powered content suggestions to downloading a polished PDF, everything feels smooth and straightforward."`,
   },
 ];

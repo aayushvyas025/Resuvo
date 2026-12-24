@@ -4,7 +4,6 @@ import ResumeFormTemplate from "../helpers/ResumeFormTemplate";
 import useAIEnhancement from "../../apis/resumeEnhanceService";
 import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
-import { useState } from "react";
 
 function UserExperienceForm({ data, onChange }) {
   const { token } = useSelector((state) => state.auth);

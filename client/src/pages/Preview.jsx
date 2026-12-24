@@ -1,6 +1,5 @@
 import { Suspense, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { dummyResumeData } from "../constant/content";
 import ResumeLoader from "../components/helpers/ResumeLoader";
 import ResumePreview from "../components/ResumeBuilder/ResumePreview";
 import { ArrowLeftIcon } from "lucide-react";

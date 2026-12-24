@@ -91,7 +91,7 @@ function ResumeSections({
           onChange={(data) =>
             handleChangeResumeData((prev) => ({ ...prev, experience: data }))
           } 
-           handleChangeResumeData={handleChangeResumeData}
+          
         />
       )}
 
