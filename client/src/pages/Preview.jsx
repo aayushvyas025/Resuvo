@@ -5,20 +5,32 @@ import ResumeLoader from "../components/helpers/ResumeLoader";
 import ResumePreview from "../components/ResumeBuilder/ResumePreview";
 import { ArrowLeftIcon } from "lucide-react";
 import PreviewSkeleton from "../components/skeletons/PreviewSkeleton";
+import useResumeAPI from "../apis/resumeService";
+import { useSelector } from "react-redux";
+import toast from "react-hot-toast";
 
 function Preview() {
   const [resume, setResume] = useState(null);
   const { id } = useParams();
+  const { token } = useSelector((state) => state.auth);
+  const { getPublicResumeById, loading } = useResumeAPI();
 
   async function renderResume() {
-    
+    try {
+      const { success, message, resume } = await getPublicResumeById(token, id);
+      if (!success) {
+        toast.error(message);
+      }
+      setResume(resume);
+    } catch (error) {
+      console.error(`Error while fetching public resume: ${error.message}`);
+    }
   }
 
   useEffect(() => {
     renderResume();
   }, []);
 
- 
   return (
     <Suspense fallback={<PreviewSkeleton />}>
       {resume ? (
@@ -34,7 +46,7 @@ function Preview() {
         </div>
       ) : (
         <div>
-          {isLoading ? (
+          {loading ? (
             <ResumeLoader />
           ) : (
             <div className="flex flex-col items-center justify-center h-screen">
