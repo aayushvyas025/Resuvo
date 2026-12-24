@@ -55,7 +55,7 @@ const useAIEnhancement = () => {
     try {
       const { data } = await API.post(
         "enhance/resume/professional-summary",
-        { userContent:content },
+        { userContent: content },
         {
           headers: {
             Authorization: token,
@@ -78,7 +78,46 @@ const useAIEnhancement = () => {
     }
   };
 
-  return { ...apiError, uploadEnhanceResume, enhanceResumeProfSum };
+  const enhanceResumeJobDes = async (token, content) => {
+    if (!content) {
+      throw new Error("Job Description required");
+    }
+
+    setApiError({ loading: true, error: null });
+
+    try {
+      const { data } = await API.post(
+        `/enhance/resume/job-description`,
+        { userContent: content },
+        {
+          headers: {
+            Authorization: token,
+          },
+        },
+      );
+
+      return {
+        success: data.success,
+        message: data.message,
+        enhanceJobDescription: data.enhanceJobDescription,
+      };
+    } catch (error) {
+      console.error(
+        `Error while enhance professional summary with AI: ${error.message}`,
+      );
+      setApiError((state) => ({ ...state, error: getErrorMessage(error) }));
+      throw error;
+    } finally {
+      setApiError((state) => ({ ...state, loading: false }));
+    }
+  };
+
+  return {
+    ...apiError,
+    uploadEnhanceResume,
+    enhanceResumeProfSum,
+    enhanceResumeJobDes,
+  };
 };
 
 export default useAIEnhancement;

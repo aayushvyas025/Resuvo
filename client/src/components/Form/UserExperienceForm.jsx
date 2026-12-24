@@ -1,8 +1,14 @@
 import { Briefcase, Sparkles, Trash2, Plus } from "lucide-react";
 import FormSectionHeader from "../helpers/FormSectionHeader";
 import ResumeFormTemplate from "../helpers/ResumeFormTemplate";
+import useAIEnhancement from "../../apis/resumeEnhanceService";
+import toast from "react-hot-toast";
+import { useSelector } from "react-redux";
 
-function UserExperienceForm({ data, onChange }) {
+function UserExperienceForm({ data, onChange, handleChangeResumeData }) {
+  const { token } = useSelector((state) => state.auth);
+  const { loading, enhanceResumeJobDes } = useAIEnhancement();
+
   function addExperience() {
     const newExperience = {
       company: "",
@@ -26,6 +32,24 @@ function UserExperienceForm({ data, onChange }) {
     updated[index] = { ...updated[index], [field]: value };
     onChange(updated);
   }
+
+  const handlePrompt = async () => {
+    try {
+      const prompt = `${data}`;
+      const { success, message, enhanceJobDescription } =
+        await enhanceResumeJobDes(token, prompt);
+      if (!success) {
+        toast.error(message);
+      }
+      toast.success(message);
+      handleChangeResumeData((prev) => ({
+        ...prev,
+        experience: [...prev.experience, enhanceJobDescription],
+      }));
+    } catch (error) {
+      console.error(`Error while generating job description: ${error.message}`);
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -120,7 +144,11 @@ function UserExperienceForm({ data, onChange }) {
                   <label className="text-sm font-medium text-gray-700">
                     Job Description
                   </label>
-                  <button className="inline-flex items-center gap-2 px-3 py-1 text-sm bg-indigo-100 text-indigo-700 rounded hover:bg-indigo-200 transition-colors disabled:opacity-50">
+                  <button
+                    onClick={handlePrompt}
+                    className="inline-flex items-center gap-2 px-3 py-1 text-sm bg-indigo-100 text-indigo-700 rounded hover:bg-indigo-200 transition-colors disabled:opacity-50"
+                    disabled={loading}
+                  >
                     <Sparkles className="h-3 w-3" />
                     Enhance with AI
                   </button>
