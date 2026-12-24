@@ -42,7 +42,7 @@ function AppRoutes() {
       <Route
         path="/preview/:id"
         element={
-          user ? <PreviewPage /> : <Navigate to="/auth?state=login" replace />
+           <PreviewPage />
         }
       />
       <Route path="*" element={<NotFoundPage />} />
