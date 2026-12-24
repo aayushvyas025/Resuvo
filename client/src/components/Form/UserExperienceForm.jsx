@@ -4,11 +4,12 @@ import ResumeFormTemplate from "../helpers/ResumeFormTemplate";
 import useAIEnhancement from "../../apis/resumeEnhanceService";
 import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
+import { useState } from "react";
 
-function UserExperienceForm({ data, onChange, handleChangeResumeData }) {
+function UserExperienceForm({ data, onChange }) {
   const { token } = useSelector((state) => state.auth);
   const { loading, enhanceResumeJobDes } = useAIEnhancement();
-
+ 
   function addExperience() {
     const newExperience = {
       company: "",
@@ -33,23 +34,55 @@ function UserExperienceForm({ data, onChange, handleChangeResumeData }) {
     onChange(updated);
   }
 
-  const handlePrompt = async () => {
-    try {
-      const prompt = `${data}`;
-      const { success, message, enhanceJobDescription } =
-        await enhanceResumeJobDes(token, prompt);
-      if (!success) {
-        toast.error(message);
-      }
-      toast.success(message);
-      handleChangeResumeData((prev) => ({
-        ...prev,
-        experience: [...prev.experience, enhanceJobDescription],
-      }));
-    } catch (error) {
-      console.error(`Error while generating job description: ${error.message}`);
+const handlePrompt = async (idx) => {
+  const experience = data[idx];
+
+  if (!experience.description?.trim()) {
+    toast.error("Please enter a job description first.");
+    return;
+  }
+
+  if (!experience.position?.trim() || !experience.company?.trim()) {
+    toast.error("Please provide company name and job title.");
+    return;
+  }
+
+  const prompt = `
+    Enhance the following job description for a professional resume.
+
+    Company: ${experience.company}
+    Job Title: ${experience.position}
+    Original Job Description: ${experience.description}
+
+    Instructions:
+    - Improve grammar and clarity.
+    - Use strong action verbs.
+    - Highlight responsibilities and achievements.
+    - Make it ATS-friendly.
+    - Do not invent experience or achievements.
+    - Return only the enhanced job description.
+  `;
+
+  try {
+    const {
+      success,
+      message,
+      enhanceJobDescription,
+    } = await enhanceResumeJobDes(token, prompt);
+
+    if (!success || !enhanceJobDescription) {
+      toast.error(message || "Failed to enhance job description.");
+      return;
     }
-  };
+
+    updateExperience(idx, "description", enhanceJobDescription);
+
+    toast.success("Job description enhanced successfully!");
+
+  } catch (error) {
+    console.error("Error while generating job description:", error);
+  }
+};
 
   return (
     <div className="space-y-6">
@@ -145,7 +178,7 @@ function UserExperienceForm({ data, onChange, handleChangeResumeData }) {
                     Job Description
                   </label>
                   <button
-                    onClick={handlePrompt}
+                    onClick={() => handlePrompt(idx)}
                     className="inline-flex items-center gap-2 px-3 py-1 text-sm bg-indigo-100 text-indigo-700 rounded hover:bg-indigo-200 transition-colors disabled:opacity-50"
                     disabled={loading}
                   >

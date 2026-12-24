@@ -15,6 +15,7 @@ function ProfessionalSummaryForm({ data, onChange, handleChangeResumeData }) {
         await enhanceResumeProfSum(token, prompt);
       if (!success) {
         toast.error(message);
+        return; 
       }
       toast.success(message);
       handleChangeResumeData((prev) => ({...prev, professional_summary:enhanceProfessionalSummary}))
