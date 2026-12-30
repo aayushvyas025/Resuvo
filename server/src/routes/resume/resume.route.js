@@ -10,9 +10,9 @@ import upload from "#config/multer/multer.config";
 
 const router = Router();
 
-router.post("/create", createResume);
-router.put("/update", upload.single("image"), updateResume);
-router.delete("/delete/:id", deleteResume);
+router.post("/", createResume);
+router.put("/me", upload.single("image"), updateResume);
+router.delete("/:id", deleteResume);
 router.get("/:id", getResumeById);
 router.get("/public/:id", getPublicResumeById);
 

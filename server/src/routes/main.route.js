@@ -9,7 +9,7 @@ const router = Router();
 
 router.use("/auth", authRoutes);
 router.use("/users", protectedRoute, userRoutes);
-router.use("/resume", protectedRoute, resumeRoutes);
+router.use("/resumes", protectedRoute, resumeRoutes);
 router.use("/enhance/resume", protectedRoute, aiEnhanceRoutes);
 
 export default router;

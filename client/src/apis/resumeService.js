@@ -18,7 +18,7 @@ const useResumeAPI = () => {
   const getResumeById = async (token, resumeId) => {
     setApiError({ loading: true, error: null });
     try {
-      const { data } = await API.get(`/resume/${resumeId}`, {
+      const { data } = await API.get(`/resumes/${resumeId}`, {
         headers: {
           Authorization: token,
         },
@@ -52,7 +52,7 @@ const useResumeAPI = () => {
 
     try {
       const { data } = await API.post(
-        "/resume/create",
+        "/resumes",
         { title },
         {
           headers: {
@@ -85,7 +85,7 @@ const useResumeAPI = () => {
   const deleteResume = async (token, resumeId) => {
     setApiError({ loading: true, error: null });
     try {
-      const { data } = await API.delete(`/resume/delete/${resumeId}`, {
+      const { data } = await API.delete(`/resumes/${resumeId}`, {
         headers: {
           Authorization: token,
         },
@@ -111,7 +111,7 @@ const useResumeAPI = () => {
   const getPublicResumeById = async (token, resumeId) => {
     setApiError({ loading: true, error: null });
     try {
-      const { data } = await API.get(`/resume/public/${resumeId}`, {
+      const { data } = await API.get(`/resumes/public/${resumeId}`, {
         headers: {
           Authorization: token,
         },
@@ -140,7 +140,7 @@ const useResumeAPI = () => {
   const updateResume = async (token, resumeData = {}) => {
     setApiError({ loading: true, error: null });
     try {
-      const { data } = await API.put(`/resume/update`, resumeData, {
+      const { data } = await API.put(`/resume/me`, resumeData, {
         headers: {
           Authorization: token,
         },
